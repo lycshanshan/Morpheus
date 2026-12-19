@@ -1,0 +1,8 @@
+{
+  "MORPHEUS_POTION_FRUIT_PUNCH.title": "潘趣酒",
+  "MORPHEUS_POTION_FRUIT_PUNCH.description": "给予[blue]{WaltzPower}[/blue]层[gold]圆舞曲[/gold]。",
+  "MORPHEUS_POTION_ALMOND_MILK.title": "杏仁奶",
+  "MORPHEUS_POTION_ALMOND_MILK.description": "给予[blue]{SleepPower}[/blue]层[gold]沉睡[/gold]。",
+  "MORPHEUS_POTION_DUMPLING_SOUP.title": "饺子汤",
+  "MORPHEUS_POTION_DUMPLING_SOUP.description": "生成[blue]{Kaltons}[/blue]只[gold]卡尔顿[/gold]。"
+}

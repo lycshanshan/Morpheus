@@ -1,0 +1,99 @@
+# Morpheus · 莫菲丝
+
+《杀戮尖塔 2》独立角色模组，支持简体中文和英文。当前版本为 **0.5.4「卡尔顿与梦境」**。
+
+## 安装试玩版
+
+1. 关闭游戏。使用《杀戮尖塔 2》v0.115.0，安装并启用 [RitsuLib 0.6.23](https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295)。
+2. 将 `Morpheus-0.5.4-sts2-0.115.0.zip` 中的 `Morpheus` 文件夹解压到游戏安装目录的 `mods` 下。更新时覆盖旧版同名文件。
+3. 确认 `mods/Morpheus/` 中直接包含 `Morpheus.json`、`Morpheus.dll` 和 `Morpheus.pck` 三个文件。
+4. 启动游戏，启用 Morpheus，在新游戏的角色选择界面选取莫菲丝。角色直接解锁。
+
+## 试玩内容
+
+共有 97 种卡牌、9 件专属遗物和 3 瓶专属药水。联机时额外开放篝火晚会、玩偶租赁、传输损耗、大梦一场和等价代换。
+
+莫菲丝以 72 点生命和 99 枚金币开局，每回合有 3 点能量，抽 5 张牌。联机时多位玩家可以同时选择莫菲丝，各自操作自己的卡尔顿。
+
+| 开局内容 | 数量 | 当前效果 |
+| --- | ---: | --- |
+| 打击 | 3 | 消耗 1 点能量，造成 6 点伤害，升级后为 9 点 |
+| 防御 | 3 | 消耗 1 点能量，获得 5 点格挡，升级后为 8 点 |
+| 分裂灵魂 | 1 | 对敌人施加 1 层剥魂。消耗 1 点能量，升级后为 0 点 |
+| 碰碰撞 | 1 | 随机一个卡尔顿对指定敌人造成 5 点基础伤害。消耗 1 点能量，升级后为 0 点 |
+| 白色抹布 | 1 | 每场战斗开始时生成 1 只卡尔顿。 |
+
+## 操作卡尔顿
+
+剥魂在己方回合结束时使敌人获得等层虚弱，并为施加者生成等量卡尔顿。若敌人提前死亡，立即生成双倍数量。满员时仍会施加虚弱。
+
+- **选择**　点击自己的卡尔顿进行选择，再点一次取消，点击另一只即可切换。金色标记表示手动选择，青色标记表示默认单位。选择跨回合保留。
+- **出牌**　没有手动选择时，使用最近生成或堆叠且满足要求的单位。附身拖向敌人，牺牲选中的整组卡尔顿后由莫菲丝攻击。附身+只牺牲其中一只。寿来可直接拖向敌人或自己的卡尔顿。随机和全体效果各按牌面执行。
+- **堆叠**　两只卡尔顿交错环绕，三只排成旋转的三角形。一组共用一条生命和能力栏，单只、二叠、三叠分别造成 1、2、4 倍出击伤害。悬停能力栏的「卡尔顿！」「堆叠！」或「过堆叠！」可查看最大生命和伤害倍率。拥有指挥家后，组上方显示攻击意图。
+- **分摊**　玩偶租赁和护置身前先按格挡前的伤害分摊，玩偶租赁优先。玩家再使用自己的格挡，寄托承接格挡后的剩余伤害。每个单位独立抵挡自己的份额，死亡时溢伤留在该单位。
+
+## 梦境与圆舞曲
+
+先用敲等牌让敌人沉睡，再施加噩梦。噩梦图标的数字是惊醒门槛，警觉图标显示进度。敌人受到的伤害包括格挡吸收量，达到门槛就会惊醒并受到额外伤害。自然醒来可使数羊回手，惊醒还会触发乐趣和回笼觉。
+
+圆舞曲每层使莫菲丝与卡尔顿对目标造成的伤害增加 5%。共舞在下一次攻击的第一段伤害后施加圆舞曲。
+
+当前卡牌、遗物、药水和能力详见 [Morpheus.md](Morpheus.md)。另有[战斗规则补充](docs/设计/莫菲丝·战斗规则补充.md)和[原始设计稿](Morpheus_origin.md)。
+
+## 先古之民与专属物品
+
+| 途径 | 效果 |
+| --- | --- |
+| 古老牙齿 | 把碰碰撞替换为恶灵低语 |
+| 达弗的尘封魔典 | 获得深度沉眠+ |
+| 欧洛巴斯之触 | 把白色抹布替换为可食用面皮。每回合开始时生成 1 只卡尔顿，基础上限提高到 6 个 |
+
+奇美拉在接下来的五个回合各发一张不同的象征牌。升级后，五张牌均为升级版并使用拉丁名。
+
+潘趣酒给予敌人 7 层圆舞曲，杏仁奶给予敌人 3 层沉睡，饺子汤生成 2 只卡尔顿。
+
+## 源码与资源
+
+每张卡、每种能力、每件遗物和每瓶药水各有一个与类同名的文件。卡牌池、遗物池和药水池放在 [Code 根目录](src/Code/)，各类内容的基类放在对应的子目录中。
+
+| 目录 | 内容 |
+| --- | --- |
+| [Cards](src/Code/Cards/) | 按稀有度和来源分组。初始卡在 [Basic](src/Code/Cards/Basic/)，象征牌在 [Token](src/Code/Cards/Token/) |
+| [Relics](src/Code/Relics/) 和 [Potions](src/Code/Potions/) | 遗物与药水，包含初始遗物 [WhiteRag](src/Code/Relics/WhiteRag.cs) |
+| [Powers](src/Code/Powers/) | 能力基类与独立效果。梦境、卡尔顿和分摊分别在 `Dreams`、`Kalton` 和 `Protection` |
+| [Dreams](src/Code/Dreams/) 和 [Kalton](src/Code/Kalton/) | 梦境结算、卡尔顿队伍、战斗表现与联机操作 |
+| [Morpheus/images](src/Morpheus/images/) | 按类名查找卡图、能力、遗物和药水贴图。药水大图沿用游戏的 [模型编号路径](src/images/potions/large/) |
+| [Morpheus/spine](src/Morpheus/spine/) | 莫菲丝战斗模型 `battle`、商店与休息处的基建模型 `base` 和卡尔顿 `kalton`。堆叠时每只卡尔顿独立播放骨骼动画，整组共用选中框和血条 |
+| [Morpheus/localization](src/Morpheus/localization/) | 简中和英文本地化 |
+
+## 从源码构建
+
+在 Windows 上准备 .NET SDK（支持 `net9.0`）、Godot 4.5.1 .NET、游戏和 RitsuLib。首次配置时，将 [src/local.props.example](src/local.props.example) 复制为 `src/local.props`，分别填写游戏目录 `Sts2Dir`、RitsuLib 目录 `RitsuLibDir` 和 Godot 可执行文件路径 `GodotExe`。
+
+源码构建需要 Spine 4.2 的 Godot Windows 编辑器扩展。首次构建会从同级工程 `ElfredaSpire/windows/` 复制 `libspine_godot.windows.editor.x86_64.dll`。也可以在 `src/local.props` 中填写 `SpineEditorDll` 的完整文件路径。玩家无需额外安装扩展。
+
+在项目根目录用 PowerShell 运行以下命令。
+
+```powershell
+.\build.ps1
+```
+
+构建产物位于 `artifacts/Morpheus/`，同级目录生成可安装的 ZIP 包。构建脚本只写入项目目录，安装时按上面的步骤解压。
+
+工程已包含生成好的动画和图像。若要从原始素材重新生成全部模型和基础图像，在项目根目录执行以下命令，然后重新构建。
+
+```powershell
+npm ci --prefix tools/animations
+npm --prefix tools/animations run bake
+```
+
+仅转换骨骼时，安装依赖后执行 `npm --prefix tools/animations run spine`。脚本读取 `res/Morpheus_new/` 和 `res/Kalton/` 下的骨骼、图集和贴图，输出到 `src/Morpheus/spine/`。
+
+如需重新导出卡图、图标和物品轮廓，将首批五张原图放在 `res/ArtReview/`，其余原图按类名放在 `res/Artwork/` 下的 `Cards`、`Powers`、`Relics` 和 `Potions` 目录中。用 `src/local.props` 中配置的 Godot 运行以下命令，然后重新构建。
+
+```powershell
+$godot = ([xml](Get-Content -Raw src/local.props)).Project.PropertyGroup.GodotExe
+& $godot --headless --path src --script ../tools/pack_art.gd
+```
+
+普通卡图为 1000×760，先古卡图为 606×852。在命令末尾附加 `-- --ancient` 可单独导出恶灵低语和深度沉眠。

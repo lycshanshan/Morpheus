@@ -1,0 +1,7 @@
+{
+  "MORPHEUS_MONSTER_KALTON.attack": "At the end of the players’ turn, deal [blue]{Damage}[/blue] damage to a random enemy.",
+  "MORPHEUS_MONSTER_KALTON.name": "Kalton",
+  "MORPHEUS_MONSTER_KALTON.moves.WAIT_MOVE.title": "Stand by",
+  "MORPHEUS_MONSTER_KALTON.units": "You start with [blue]{Slots}[/blue] slots. Once full, [gold]Kaltons[/gold] stack in pairs. Each stack counts as [blue]1[/blue] unit and shares HP and [gold]Block[/gold].",
+  "MORPHEUS_MONSTER_KALTON.selection": "Click a [gold]Kalton[/gold] to select it. Click again to deselect. By default, use the most recently created or stacked eligible unit."
+}

@@ -1,0 +1,8 @@
+{
+  "MORPHEUS_POTION_FRUIT_PUNCH.title": "Fruit Punch",
+  "MORPHEUS_POTION_FRUIT_PUNCH.description": "Apply [blue]{WaltzPower}[/blue] [gold]Waltz[/gold].",
+  "MORPHEUS_POTION_ALMOND_MILK.title": "Almond Milk",
+  "MORPHEUS_POTION_ALMOND_MILK.description": "Apply [blue]{SleepPower}[/blue] [gold]Sleep[/gold].",
+  "MORPHEUS_POTION_DUMPLING_SOUP.title": "Dumpling Soup",
+  "MORPHEUS_POTION_DUMPLING_SOUP.description": "Create [blue]{Kaltons}[/blue] [gold]{Kaltons:plural:Kalton|Kaltons}[/gold]."
+}

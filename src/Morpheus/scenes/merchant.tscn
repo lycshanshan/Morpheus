@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="SpineSkeletonDataResource" path="res://Morpheus/spine/base.tres" id="body"]
+[ext_resource type="Texture2D" path="res://Morpheus/images/shadow.svg" id="shadow"]
+
+[node name="MorpheusMerchant" type="SpineSprite"]
+scale = Vector2(0.7874, 0.7874)
+skeleton_data_res = ExtResource("body")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+show_behind_parent = true
+position = Vector2(0, -3.2)
+scale = Vector2(1.6129, 1.6129)
+texture = ExtResource("shadow")

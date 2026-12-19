@@ -1,0 +1,21 @@
+{
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.title": "Morpheus",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.titleObject": "Morpheus",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.description": "A dreamweaver from Rhodes Island.\nFights alongside her [gold]Kaltons[/gold] and turns [gold]Sleep[/gold] into a [gold]Bad Dream[/gold].",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.flavor": "A thread trails from her spindle. Whose dream lies at the other end?",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.selectMessage": "Time to go, Kalton!",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.cardsModifierTitle": "Morpheus Cards",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.cardsModifierDescription": "Morpheus cards appear in rewards and shops.",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.pronounSubject": "she",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.pronounObject": "her",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.pronounPossessive": "hers",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.possessiveAdjective": "her",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.aromaPrinciple": "[sine]Moonlight settles on a soft pillow.[/sine]",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.banter.alive.endTurnPing": "Lights out!",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.banter.dead.endTurnPing": "Five more minutes…",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.defeatMessage": "The bells in the dream fall silent.",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.victoryMessage": "Daybreak, Kalton!",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.eventDeathPrevention": "A little doll tugs at her sleeve.",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.goldMonologue": "How much cloth could that buy?",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.unlockText": "Climb the Spire with Kalton."
+}

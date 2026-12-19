@@ -1,0 +1,50 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://Morpheus/images/dream.png" id="dream"]
+
+[sub_resource type="Gradient" id="sky"]
+offsets = PackedFloat32Array(0, 0.47, 1)
+colors = PackedColorArray(0.04, 0.07, 0.15, 1, 0.11, 0.24, 0.32, 1, 0.025, 0.05, 0.11, 1)
+
+[sub_resource type="GradientTexture2D" id="sky_texture"]
+gradient = SubResource("sky")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.59, 0.38)
+fill_to = Vector2(1, 1)
+
+[node name="MorpheusSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 1600.0
+offset_bottom = 660.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(1280, 600)
+mouse_filter = 2
+
+[node name="Sky" type="TextureRect" parent="."]
+offset_left = -900.0
+offset_top = -300.0
+offset_right = 2850.0
+offset_bottom = 1420.0
+mouse_filter = 2
+texture = SubResource("sky_texture")
+expand_mode = 1
+
+[node name="Dream" type="TextureRect" parent="."]
+offset_left = 245.0
+offset_top = -190.0
+offset_right = 2165.0
+offset_bottom = 1347.0
+mouse_filter = 2
+texture = ExtResource("dream")
+expand_mode = 1
+stretch_mode = 5

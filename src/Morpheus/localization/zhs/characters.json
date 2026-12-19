@@ -1,0 +1,21 @@
+{
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.title": "莫菲丝",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.titleObject": "莫菲丝",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.description": "来自罗德岛的造梦师。\n与[gold]卡尔顿[/gold]并肩作战，让敌人从[gold]沉睡[/gold]中坠入[gold]噩梦[/gold]。",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.flavor": "她的纺锤牵着一根细线，另一端系在谁的梦里？",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.selectMessage": "卡尔顿，该出发了！",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.cardsModifierTitle": "莫菲丝的卡牌",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.cardsModifierDescription": "莫菲丝的卡牌会出现在奖励和商店中。",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.pronounSubject": "她",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.pronounObject": "她",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.pronounPossessive": "她的",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.possessiveAdjective": "她的",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.aromaPrinciple": "[sine]月光落在柔软的枕头上。[/sine]",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.banter.alive.endTurnPing": "该熄灯啦。",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.banter.dead.endTurnPing": "再睡一会儿……",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.defeatMessage": "梦里的钟声停了。",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.victoryMessage": "天亮了，卡尔顿！",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.eventDeathPrevention": "一只小小的布偶扯住了她的衣角。",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.goldMonologue": "够买多少布料呢？",
+  "MORPHEUS_CHARACTER_MORPHEUS_CHARACTER.unlockText": "与卡尔顿一同登塔。"
+}

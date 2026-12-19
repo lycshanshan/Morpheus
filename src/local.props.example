@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <Sts2Dir>C:/Program Files (x86)/Steam/steamapps/common/Slay the Spire 2</Sts2Dir>
+    <RitsuLibDir>C:/Program Files (x86)/Steam/steamapps/workshop/content/2868840/3747602295</RitsuLibDir>
+    <GodotExe>C:/Program Files/Godot_v4.5.1/Godot_v4.5.1-stable_mono_win64.exe</GodotExe>
+    <SpineEditorDll></SpineEditorDll>
+  </PropertyGroup>
+</Project>

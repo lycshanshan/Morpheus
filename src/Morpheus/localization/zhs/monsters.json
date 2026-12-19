@@ -1,0 +1,7 @@
+{
+  "MORPHEUS_MONSTER_KALTON.attack": "回合结束时，对随机敌人造成[blue]{Damage}[/blue]点伤害。",
+  "MORPHEUS_MONSTER_KALTON.name": "卡尔顿",
+  "MORPHEUS_MONSTER_KALTON.moves.WAIT_MOVE.title": "待命",
+  "MORPHEUS_MONSTER_KALTON.units": "最多拥有[blue]{Slots}[/blue]个。卡尔顿达到上限后，继续获得会堆叠，每个卡尔顿最多堆叠[blue]2[/blue]只。",
+  "MORPHEUS_MONSTER_KALTON.selection": "点击卡尔顿选中，再次点击取消。未选择时，使用最近生成或堆叠且符合条件的卡尔顿。"
+}

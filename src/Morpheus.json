@@ -1,0 +1,14 @@
+{
+  "id": "Morpheus",
+  "name": "Morpheus",
+  "author": "lycshanshan",
+  "description": "莫菲丝与卡尔顿的高塔之旅。 / Morpheus and Kalton ascend the Spire.",
+  "version": "0.5.4",
+  "min_game_version": "0.115.0",
+  "has_pck": true,
+  "has_dll": true,
+  "affects_gameplay": true,
+  "dependencies": [
+    { "id": "STS2-RitsuLib", "min_version": "0.6.23" }
+  ]
+}

@@ -1,0 +1,8 @@
+[gd_resource type="SpineSkeletonDataResource" load_steps=3 format=3]
+
+[ext_resource type="SpineAtlasResource" path="res://Morpheus/spine/base.atlas" id="atlas"]
+[ext_resource type="SpineSkeletonFileResource" path="res://Morpheus/spine/base.spine-json" id="skel"]
+
+[resource]
+atlas_res = ExtResource("atlas")
+skeleton_file_res = ExtResource("skel")

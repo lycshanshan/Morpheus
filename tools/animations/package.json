@@ -1,0 +1,15 @@
+{
+  "name": "morpheus-animations",
+  "private": true,
+  "scripts": {
+    "spine": "node spine.cjs",
+    "bake": "node spine.cjs && node energy.cjs && node portraits.cjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.80",
+    "@pixi-spine/base": "4.0.6",
+    "@pixi-spine/runtime-3.8": "4.0.6",
+    "@pixi/core": "7.4.3",
+    "pngjs": "7.0.0"
+  }
+}
