@@ -5,6 +5,22 @@ $ErrorActionPreference = 'Stop'
 $src = Join-Path $PSScriptRoot 'src'
 $local = [xml](Get-Content -Raw -LiteralPath (Join-Path $src 'local.props'))
 $godot = $local.Project.PropertyGroup.GodotExe
+
+$spineDll = 'libspine_godot.windows.editor.x86_64.dll'
+$editor = Join-Path $src 'SpineEditor'
+$spineTarget = Join-Path $editor $spineDll
+if (!(Test-Path -LiteralPath $spineTarget -PathType Leaf)) {
+    $spineSource = ([string]$local.Project.PropertyGroup.SpineEditorDll).Trim()
+    if ($spineSource -and (Test-Path -LiteralPath $spineSource -PathType Container)) {
+        $spineSource = Join-Path $spineSource $spineDll
+    }
+    if (!$spineSource -or !(Test-Path -LiteralPath $spineSource -PathType Leaf)) {
+        throw "未找到 Spine 4.2 编辑器扩展 $spineDll。请按 README 的「从源码构建」下载扩展，将 DLL 放入 src/SpineEditor/，或在 src/local.props 的 SpineEditorDll 中指定其所在目录。"
+    }
+    New-Item -ItemType Directory -Path $editor -Force | Out-Null
+    Copy-Item -LiteralPath $spineSource -Destination $spineTarget
+}
+
 $manifest = Get-Content -Raw -LiteralPath "$src/Morpheus.json" | ConvertFrom-Json
 $folder = Join-Path $PSScriptRoot 'artifacts/Morpheus'
 New-Item -ItemType Directory -Path $folder -Force | Out-Null
@@ -22,20 +38,7 @@ function Invoke-MorpheusExport([string]$Options, [string]$Stage) {
     }
 }
 
-$spineDll = 'libspine_godot.windows.editor.x86_64.dll'
-$editor = Join-Path $src 'SpineEditor'
 $extension = Join-Path $editor 'spine.gdextension'
-$spineSource = $local.Project.PropertyGroup.SpineEditorDll
-if (!$spineSource) {
-    $spineSource = Join-Path $PSScriptRoot "../ElfredaSpire/windows/$spineDll"
-}
-if (!(Test-Path -LiteralPath (Join-Path $editor $spineDll))) {
-    if (!(Test-Path -LiteralPath $spineSource)) {
-        throw '请在 src/local.props 的 SpineEditorDll 中指定 Spine 4.2 的 Godot Windows 编辑器扩展 DLL。'
-    }
-    New-Item -ItemType Directory -Path $editor -Force | Out-Null
-    Copy-Item -LiteralPath $spineSource -Destination (Join-Path $editor $spineDll)
-}
 $extensionList = Join-Path $src '.godot/extension_list.cfg'
 $spineEntry = 'res://SpineEditor/spine.gdextension'
 # 图集依赖已导入的贴图。新增模型时也要暂时停用缓存中的编辑器扩展。

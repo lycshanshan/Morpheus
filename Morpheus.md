@@ -6,7 +6,7 @@
 
 来自罗德岛的造梦师。<br>与卡尔顿并肩作战，让敌人从沉睡中坠入噩梦。
 
-- 初始生命值75，金币99，每回合获得3点能量，抽5张牌。
+- 初始生命值72，金币99，每回合获得3点能量，抽5张牌。
 - 初始牌组共8张，打击×3、防御×3、分裂灵魂×1、碰碰撞×1。
 - 支持单人及多人同选莫菲丝。玩偶租赁、传输损耗、篝火晚会、大梦一场和等价代换仅在多人模式出现。
 - 初始遗物为白色抹布。欧洛巴斯之触可将其替换为可食用面皮。
@@ -25,11 +25,11 @@
 
 ### Basic
 
-| ID | Name | Type | Cost | Description                  |
-|---|---|---|---|------------------------------|
-| StrikeMorpheus | 打击(Strike) | 攻击 | 1 | 造成6/9点伤害。              |
-| DefendMorpheus | 防御(Defend) | 技能 | 1 | 获得5/8点格挡。              |
-| StripSoul | 分裂灵魂(Strip Soul) | 技能 | 1/0 | 给予1层剥魂。                |
+| ID | Name | Type | Cost | Description |
+|---|---|---|---|---|
+| StrikeMorpheus | 打击(Strike) | 攻击 | 1 | 造成6/9点伤害。 |
+| DefendMorpheus | 防御(Defend) | 技能 | 1 | 获得5/8点格挡。 |
+| StripSoul | 分裂灵魂(Strip Soul) | 技能 | 1/0 | 给予1层剥魂。 |
 | Craaash | 碰碰撞(Craaash) | 攻击 | 0 | 随机1个卡尔顿造成6/9点伤害。 |
 
 ### Common
@@ -58,80 +58,80 @@
 
 ### Uncommon
 
-| ID | Name | Type | Cost | Description                                                                                                                                        |
-|---|---|---|---|----------------------------------------------------------------------------------------------------------------------------------------------------|
-| EyeMoving | 眼动(Eye Moving) | 攻击 | 1 | 造成6点伤害。<br>抽2/3张牌。                                                                                                                       |
-| Somniloquy | 梦呓(Somniloquy) | 攻击 | 1 | 虚无。<br>造成7/10点伤害。<br>如果目标处于沉睡，给予5/8层噩梦。                                                                                    |
-| Sleepwalking | 睡行症(Sleepwalking) | 攻击 | 1 | 对随机敌人造成11/15点伤害，给予1层沉睡。                                                                                                           |
-| SolidMemory | 记忆凝固(Solid Memory) | 攻击 | 2 | 造成8/10点伤害。<br>本回合每打出过一张牌，就再造成一次5/6点伤害。                                                                                  |
-| Scream | 幽鸣(Scream) | 攻击 | X | 造成3/5点伤害X次。<br>所有敌人在本回合失去X点力量。                                                                                                |
-| Frolic | 嬉闹(Frolic) | 攻击 | 2 | 每个卡尔顿对随机敌人造成3/5点伤害。                                                                                                                |
-| BlessedNewLife | 赐福新生(Blessed New Life) | 攻击 | 3 | 造成30/40点伤害。<br>斩杀时，生成2只卡尔顿。                                                                                                       |
-| Possession | 附身(Possession) | 攻击 | 1 | 使1个/只卡尔顿死亡。<br>造成18点伤害。<br>给予1层无实体。                                                                                          |
-| Sorrow | 悲恸(Sorrow) | 攻击 | 1 | 造成6/8点伤害2次。<br>获得1/2点力量。<br>消耗。                                                                                                    |
-| HeartStealer | 偷心(Heart Stealer) | 攻击 | 1 | 造成8/11点无视格挡的伤害。<br>如果目标处于噩梦，给予8点警觉。                                                                                      |
-| HugeHammer | 大锤(Huge Hammer) | 攻击 | 2 | 造成12/16点伤害。<br>给予2层沉睡。                                                                                                                 |
-| NightWatch | 夜巡(Night Watch) | 攻击 | 1 | 造成10/13点伤害。<br>如果杀死了沉睡中的敌人，获得2点能量并抽2张牌。                                                                                |
-| CountSheep | 数羊(Count Sheep) | 攻击 | 0 | 造成6/8点伤害。<br>每当有敌人陷入沉睡或醒来时，将这张牌放入手牌。                                                                                  |
-| MakeBed | 铺床(Make Bed) | 攻击 | 1 | 造成7/10点伤害。<br>如果你有卡尔顿，抽1张牌。否则，生成1只卡尔顿。                                                                                 |
-| Nestle | 依偎(Nestle) | 技能 | 1 | 场上每有1层沉睡，获得2/3点格挡。                                                                                                                   |
-| ColdSensation | 冷觉(Cold Sensation) | 技能 | 1 | 你每有1个堆叠的卡尔顿，获得8/10点格挡。                                                                                                            |
-| DisfigurementRecomb | 破相重组(Disfigurement Recomb) | 技能 | 1 | 将一个堆叠的卡尔顿拆出1只。<br>-/无视卡尔顿数量上限。                                                                                              |
-| Storyteller | 讲故事(Storyteller) | 技能 | 1 | 你的所有卡尔顿回复3/4点生命值。                                                                                                                    |
-| Alarm | 闹钟(Alarm) | 技能 | 1/0 | 获得3/5点格挡。<br>给予7/10点警觉。                                                                                                                |
-| Hypnotize | 催眠(Hypnotize) | 技能 | 1 | 给予所有敌人1层沉睡。<br>(消耗)/(-)                                                                                                                |
-| ShareDance | 共舞(Share Dance) | 技能 | 1 | 你的下一次攻击会给予目标5/8层圆舞曲。                                                                                                              |
-| Order | 命令(Order) | 技能 | 0 | 击杀选中的卡尔顿。<br>每击杀1只，获得1/2点能量。<br>消耗。                                                                                         |
-| Shaking | 颤抖(Shaking) | 技能 | 1 | 抽3/4张牌。<br>如果本回合有单位死亡，额外抽2张牌。                                                                                                 |
-| CrystalModel | 水晶模型(Crystal Model) | 技能 | 0 | 给予1/2层沉睡。<br>移除目标的所有格挡。<br>消耗。                                                                                                  |
-| Manipulate | 操纵(Manipulate) | 技能 | 2/1 | 目标每有1层沉睡，就给予其1层圆舞曲。                                                                                                               |
-| TurnOver | 辗转反侧(Turn Over) | 技能 | 0 | 抽2/3张牌。<br>如果本回合你使敌人陷入过沉睡，获得2点能量。<br>消耗。                                                                               |
-| DollRental | 玩偶租赁(Doll Rental) | 技能 | 1 | 本回合目标盟友受到伤害的50/70%将由你的卡尔顿分摊。                                                                                                 |
+| ID | Name | Type | Cost | Description |
+|---|---|---|---|---|
+| EyeMoving | 眼动(Eye Moving) | 攻击 | 1 | 造成6点伤害。<br>抽2/3张牌。 |
+| Somniloquy | 梦呓(Somniloquy) | 攻击 | 1 | 虚无。<br>造成7/10点伤害。<br>如果目标处于沉睡，给予5/8层噩梦。 |
+| Sleepwalking | 睡行症(Sleepwalking) | 攻击 | 1 | 对随机敌人造成11/15点伤害，给予1层沉睡。 |
+| SolidMemory | 记忆凝固(Solid Memory) | 攻击 | 2 | 造成8/10点伤害。<br>本回合每打出过一张牌，就再造成一次5/6点伤害。 |
+| Scream | 幽鸣(Scream) | 攻击 | X | 造成3/5点伤害X次。<br>所有敌人在本回合失去X点力量。 |
+| Frolic | 嬉闹(Frolic) | 攻击 | 2 | 每个卡尔顿对随机敌人造成3/5点伤害。 |
+| BlessedNewLife | 赐福新生(Blessed New Life) | 攻击 | 3 | 造成30/40点伤害。<br>斩杀时，生成2只卡尔顿。 |
+| Possession | 附身(Possession) | 攻击 | 1 | 使1个/只卡尔顿死亡。<br>造成18点伤害。<br>给予1层无实体。 |
+| Sorrow | 悲恸(Sorrow) | 攻击 | 1 | 造成6/8点伤害2次。<br>获得1/2点力量。<br>消耗。 |
+| HeartStealer | 偷心(Heart Stealer) | 攻击 | 1 | 造成8/11点无视格挡的伤害。<br>如果目标处于噩梦，给予8点警觉。 |
+| HugeHammer | 大锤(Huge Hammer) | 攻击 | 2 | 造成12/16点伤害。<br>给予2层沉睡。 |
+| NightWatch | 夜巡(Night Watch) | 攻击 | 1 | 造成10/13点伤害。<br>如果杀死了沉睡中的敌人，获得2点能量并抽2张牌。 |
+| CountSheep | 数羊(Count Sheep) | 攻击 | 0 | 造成6/8点伤害。<br>每当有敌人陷入沉睡或醒来时，将这张牌放入手牌。 |
+| MakeBed | 铺床(Make Bed) | 攻击 | 1 | 造成7/10点伤害。<br>如果你有卡尔顿，抽1张牌。否则，生成1只卡尔顿。 |
+| Nestle | 依偎(Nestle) | 技能 | 1 | 场上每有1层沉睡，获得2/3点格挡。 |
+| ColdSensation | 冷觉(Cold Sensation) | 技能 | 1 | 你每有1个堆叠的卡尔顿，获得8/10点格挡。 |
+| DisfigurementRecomb | 破相重组(Disfigurement Recomb) | 技能 | 1 | 将一个堆叠的卡尔顿拆出1只。<br>-/无视卡尔顿数量上限。 |
+| Storyteller | 讲故事(Storyteller) | 技能 | 1 | 你的所有卡尔顿回复3/4点生命值。 |
+| Alarm | 闹钟(Alarm) | 技能 | 1/0 | 获得3/5点格挡。<br>给予7/10点警觉。 |
+| Hypnotize | 催眠(Hypnotize) | 技能 | 1 | 给予所有敌人1层沉睡。<br>(消耗)/(-) |
+| ShareDance | 共舞(Share Dance) | 技能 | 1 | 你的下一次攻击会给予目标5/8层圆舞曲。 |
+| Order | 命令(Order) | 技能 | 0 | 击杀选中的卡尔顿。<br>每击杀1只，获得1/2点能量。<br>消耗。 |
+| Shaking | 颤抖(Shaking) | 技能 | 1 | 抽3/4张牌。<br>如果本回合有单位死亡，额外抽2张牌。 |
+| CrystalModel | 水晶模型(Crystal Model) | 技能 | 0 | 给予1/2层沉睡。<br>移除目标的所有格挡。<br>消耗。 |
+| Manipulate | 操纵(Manipulate) | 技能 | 2/1 | 目标每有1层沉睡，就给予其1层圆舞曲。 |
+| TurnOver | 辗转反侧(Turn Over) | 技能 | 0 | 抽2/3张牌。<br>如果本回合你使敌人陷入过沉睡，获得2点能量。<br>消耗。 |
+| DollRental | 玩偶租赁(Doll Rental) | 技能 | 1 | 本回合目标盟友受到伤害的50/70%将由你的卡尔顿分摊。 |
 | TransmissionLoss | 传输损耗(Transmission Loss) | 技能 | 1 | 击杀你生命值最高的卡尔顿。<br>一名盟友获得等同于该卡尔顿当前生命值2倍的格挡。<br>／<br>一名盟友获得等同于你生命值最高的卡尔顿当前生命值2倍的格挡。 |
-| Somniomancer | 梦术士(Somniomancer) | 能力 | 2 | (-)/(固有)<br>你造成的伤害不受沉睡影响。                                                                                                           |
-| Nightmare | 梦魇(Nightmare) | 能力 | 1 | 敌人惊醒时受到的噩梦伤害增加50/75%。                                                                                                               |
-| HauntedHouse | 鬼屋(Haunted House) | 能力 | 1/0 | 你的卡尔顿上限增加1个。                                                                                                                            |
-| BreathOfNewborn | 新生之息(Breath Of Newborn) | 能力 | 1 | 每当你生成或堆叠卡尔顿时，获得4/6点格挡。                                                                                                          |
-| Conductor | 指挥家(Conductor) | 能力 | 1 | 回合结束时，每个卡尔顿对随机敌人造成3/4点伤害。                                                                                                    |
-| TemporaryLaborer | 临时工(Temporary Laborer) | 能力 | 1 | 因上限而生成失败的卡尔顿会对随机敌人造成5/8点伤害。                                                                                                |
-| Fun | 乐趣(Fun) | 能力 | 1 | 每当一名敌人惊醒时，抽1/2张牌。                                                                                                                    |
-| AnotherNap | 回笼觉(Another Nap) | 能力 | 2 | 每当一名敌人惊醒时，有50/80%的概率给予其1层沉睡。                                                                                                  |
-| RestfulNook | 安眠一隅(Restful Nook) | 能力 | 1 | (-)/(固有)<br>沉睡使造成和受到的伤害降至5%。<br>战斗胜利时，你每有1只卡尔顿，回复1点生命值。                                                                                      |
-| TheBfg | 好心眼巨人(The BFG) | 能力 | 1 | (-)/(固有)<br>每回合首次给予敌人沉睡时，抽1张牌。<br>每回合首次给予敌人噩梦时，获得1点能量。                                                       |
-| RealityPardoned | 现实赦免(Reality Pardoned) | 能力 | 1/0 | 警觉在回合结束时不再移除沉睡。                                                                                                                     |
+| Somniomancer | 梦术士(Somniomancer) | 能力 | 2 | (-)/(固有)<br>你造成的伤害不受沉睡影响。 |
+| Nightmare | 梦魇(Nightmare) | 能力 | 1 | 敌人惊醒时受到的噩梦伤害增加50/75%。 |
+| HauntedHouse | 鬼屋(Haunted House) | 能力 | 1/0 | 你的卡尔顿上限增加1个。 |
+| BreathOfNewborn | 新生之息(Breath Of Newborn) | 能力 | 1 | 每当你生成或堆叠卡尔顿时，获得4/6点格挡。 |
+| Conductor | 指挥家(Conductor) | 能力 | 1 | 回合结束时，每个卡尔顿对随机敌人造成3/4点伤害。 |
+| TemporaryLaborer | 临时工(Temporary Laborer) | 能力 | 1 | 因上限而生成失败的卡尔顿会对随机敌人造成5/8点伤害。 |
+| Fun | 乐趣(Fun) | 能力 | 1 | 每当一名敌人惊醒时，抽1/2张牌。 |
+| AnotherNap | 回笼觉(Another Nap) | 能力 | 2 | 每当一名敌人惊醒时，有50/80%的概率给予其1层沉睡。 |
+| RestfulNook | 安眠一隅(Restful Nook) | 能力 | 1 | (-)/(固有)<br>沉睡使造成和受到的伤害降至5%。<br>战斗胜利时，你每有1只卡尔顿，回复1点生命值。 |
+| TheBfg | 好心眼巨人(The BFG) | 能力 | 1 | (-)/(固有)<br>每回合首次给予敌人沉睡时，抽1张牌。<br>每回合首次给予敌人噩梦时，获得1点能量。 |
+| RealityPardoned | 现实赦免(Reality Pardoned) | 能力 | 1/0 | 警觉在回合结束时不再移除沉睡。 |
 
 ### Rare
 
-| ID | Name | Type | Cost | Description                                                                                                                                                                     |
-|---|---|---|---|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| SweetDreamNeverEnds | 美梦无尽时(Sweet Dream Never Ends) | 攻击 | 3 | 立即生成4只卡尔顿。击杀你的所有卡尔顿。每个卡尔顿对随机敌人造成等同于其当前生命值2倍的伤害。<br>／<br>击杀你的所有卡尔顿。每个卡尔顿对随机敌人造成等同于其最大生命值2倍的伤害。 |
-| Spindle | 纺锤(Spindle) | 攻击 | 3 | 对随机敌人造成16点伤害。<br>如果该敌人处于沉睡，将其击晕。<br>(消耗)/(-)                                                                                                        |
-| Illusionize | 致幻(Illusionize) | 攻击 | 2 | 造成14/18点伤害。<br>本回合，目标每次受到伤害时，获得3/4层圆舞曲。                                                                                                              |
-| WellPlaced | 各司其职(Well Placed) | 攻击 | 1 | 造成4/6点伤害3次。<br>抽2张牌。<br>给予1层剥魂。                                                                                                                                |
-| HorrorMovie | 恐怖电影(Horror Movie) | 攻击 | 1 | 造成10/14点伤害。<br>给予所有沉睡中的敌人10层噩梦。                                                                                                                             |
-| MidnightKnell | 午夜钟声(Midnight Knell) | 攻击 | 13 | 对所有敌人造成50/75点伤害。<br>你每有1只卡尔顿，这张牌的耗能就减少1点能量。                                                                                                     |
-| Bridge | 桥(Bridge) | 攻击 | 1 | 对生命值最高的敌人造成12/16点伤害。<br>抽1张牌。                                                                                                                                |
-| WakeUpCall | 惊醒服务(Wake-up Call) | 攻击 | 1 | 造成8/11点伤害，产生双倍警觉。<br>如果目标因此惊醒，额外造成一次伤害。                                                                                                          |
-| BonfireParty | 篝火晚会(Bonfire Party) | 攻击 | 2 | 造成8/10点伤害。本回合所有玩家每打出过一张牌，伤害就增加3/4点。<br>圆舞曲对这张牌的效果翻倍。                                                                                   |
-| EnlargeedCorner | 放大的转角(Enlarged Corner) | 技能 | 2 | 给予3/4层摧残。<br>给予所有敌人5/6层虚弱和5/6层易伤。                                                                                                                           |
-| DieSleeping | 一睡不醒(Die Sleeping) | 技能 | 2 | 如果目标有至少6/5层沉睡，将其击杀。                                                                                                                                             |
-| SpiritFusion | 灵体聚合(Spirit Fusion) | 技能 | 2 | (虚无)/(-)<br>将你的所有卡尔顿尽可能堆叠至3只每个。<br>消耗。                                                                                                                   |
-| ForceSummon | 强制召唤(Force Summon) | 技能 | X | 给予X/X+1层剥魂。<br>获得2层虚弱。<br>消耗。                                                                                                                                    |
-| Chimera | 奇美拉(Chimera) | 技能 | 2 | 接下来5个回合开始时，将1张随机(-)/(升级过的)象征牌加入你的手牌。不会重复。                                                                                                      |
-| DreamCastle | 梦城堡(Dream Castle) | 技能 | 2 | 生成卡尔顿直到上限。<br>(消耗)/(-)                                                                                                                                              |
-| Guard | 护佑(Guard) | 技能 | 1 | 你每有1只卡尔顿，获得6/8点格挡。                                                                                                                                                |
-| Trance | 恍惚(Trance) | 技能 | 1 | 获得4/6点格挡。<br>选择你手牌中的一张牌，使其在本场战斗中获得2层重放。<br>消耗。                                                                                                |
-| GreatDream | 大梦一场(Great Dream) | 技能 | 2 | 所有玩家获得2/3层沉睡。<br>消耗。                                                                                                                                               |
-| LucidDream | 清醒梦(Lucid Dream) | 能力 | 3 | 给予所有单位3层沉睡。<br>回合结束时，若处于沉睡，友方回复3/4点生命值，敌方获得相当于最大生命值20/25%的噩梦。                                                                    |
-| DreamyEssence | 迷梦香精(Dreamy Essence) | 能力 | 2 | 回合结束时，每名沉睡中的敌人有25/35%的概率被击晕。                                                                                                                              |
-| Sustenance | 寄托(Sustenance) | 能力 | 1 | 你受到的伤害(-)/(按75%计算后)由所有卡尔顿分摊。                                                                                                                                 |
-| BirthCeremony | 诞生礼(Birth Ceremony) | 能力 | 2 | (-)/(固有)<br>每当你尝试生成卡尔顿时，获得1点能量。                                                                                                                             |
-| Lingering | 依依不舍(Lingering) | 能力 | 1 | 你的每只卡尔顿死亡时，有20/30%的概率重生。                                                                                                                                      |
-| ResidualFear | 余悸(Residual Fear) | 能力 | 1 | 本场战斗中陷入过噩梦的敌人受到的伤害增加25/50%。                                                                                                                                |
-| FairyDance | 妖精之舞(Fairy Dance) | 能力 | 1 | 回合结束时，你每有1个堆叠的卡尔顿，就生成1只卡尔顿。<br>-/有50%的概率额外生成1只。                                                                                              |
-| Nymph | 仙女(Nymph) | 能力 | 0 | (-)/(固有)<br>获得3/5点能量。<br>抽5张牌。<br>下回合开始时，获得1层沉睡。                                                                                                       |
-| Starlight | 星光(Starlight) | 能力 | 1 | 回合开始时，给予所有处于噩梦的敌人3/5点警觉。                                                                                                                                   |
-| EquivalentSubstitution | 等价代换(Equivalent Substitution) | 能力 | 1 | 每当你尝试生成卡尔顿时，将1张灵魂/灵魂+加入一名随机盟友的抽牌堆。                                                                                                               |
+| ID | Name | Type | Cost | Description |
+|---|---|---|---|---|
+| SweetDreamNeverEnds | 美梦无尽时(Sweet Dream Never Ends) | 攻击 | 3 | 立即生成4只卡尔顿。<br>击杀你的所有卡尔顿。<br>每个卡尔顿对随机敌人造成等同于其当前/最大生命值2倍的伤害。 |
+| Spindle | 纺锤(Spindle) | 攻击 | 3 | 对随机敌人造成16点伤害。<br>如果该敌人处于沉睡，将其击晕。<br>(消耗)/(-) |
+| Illusionize | 致幻(Illusionize) | 攻击 | 2 | 造成14/18点伤害。<br>本回合，目标每次受到伤害时，获得3/4层圆舞曲。 |
+| WellPlaced | 各司其职(Well Placed) | 攻击 | 1 | 造成4/6点伤害3次。<br>抽2张牌。<br>给予1层剥魂。 |
+| HorrorMovie | 恐怖电影(Horror Movie) | 攻击 | 1 | 造成10/14点伤害。<br>给予所有沉睡中的敌人10层噩梦。 |
+| MidnightKnell | 午夜钟声(Midnight Knell) | 攻击 | 13 | 对所有敌人造成50/75点伤害。<br>你每有1只卡尔顿，这张牌的耗能就减少1点能量。 |
+| Bridge | 桥(Bridge) | 攻击 | 1 | 对生命值最高的敌人造成12/16点伤害。<br>抽1张牌。 |
+| WakeUpCall | 惊醒服务(Wake-up Call) | 攻击 | 1 | 造成8/11点伤害，产生双倍警觉。<br>如果目标因此惊醒，额外造成一次伤害。 |
+| BonfireParty | 篝火晚会(Bonfire Party) | 攻击 | 2 | 造成8/10点伤害。本回合所有玩家每打出过一张牌，伤害就增加3/4点。<br>圆舞曲对这张牌的效果翻倍。 |
+| EnlargeedCorner | 放大的转角(Enlarged Corner) | 技能 | 2 | 给予3/4层摧残。<br>给予所有敌人5/6层虚弱和5/6层易伤。 |
+| DieSleeping | 一睡不醒(Die Sleeping) | 技能 | 2 | 如果目标有至少6/5层沉睡，将其击杀。 |
+| SpiritFusion | 灵体聚合(Spirit Fusion) | 技能 | 2 | (虚无)/(-)<br>将你的所有卡尔顿尽可能堆叠至3只每个。<br>消耗。 |
+| ForceSummon | 强制召唤(Force Summon) | 技能 | X | 给予X/X+1层剥魂。<br>获得2层虚弱。<br>消耗。 |
+| Chimera | 奇美拉(Chimera) | 技能 | 2 | 接下来5个回合开始时，将1张随机(-)/(升级过的)象征牌加入你的手牌。不会重复。 |
+| DreamCastle | 梦城堡(Dream Castle) | 技能 | 2 | 生成卡尔顿直到上限。<br>(消耗)/(-) |
+| Guard | 护佑(Guard) | 技能 | 1 | 你每有1只卡尔顿，获得6/8点格挡。 |
+| Trance | 恍惚(Trance) | 技能 | 1 | 获得4/6点格挡。<br>选择你手牌中的一张牌，使其在本场战斗中获得2层重放。<br>消耗。 |
+| GreatDream | 大梦一场(Great Dream) | 技能 | 2 | 所有玩家获得2/3层沉睡。<br>消耗。 |
+| LucidDream | 清醒梦(Lucid Dream) | 能力 | 3 | 给予所有单位3层沉睡。<br>回合结束时，若处于沉睡，友方回复3/4点生命值，敌方获得相当于最大生命值20/25%的噩梦。 |
+| DreamyEssence | 迷梦香精(Dreamy Essence) | 能力 | 2 | 回合结束时，每名沉睡中的敌人有25/35%的概率被击晕。 |
+| Sustenance | 寄托(Sustenance) | 能力 | 1 | 你受到的伤害(-)/(按75%计算后)由所有卡尔顿分摊。 |
+| BirthCeremony | 诞生礼(Birth Ceremony) | 能力 | 2 | (-)/(固有)<br>每当你尝试生成卡尔顿时，获得1点能量。 |
+| Lingering | 依依不舍(Lingering) | 能力 | 1 | 你的每只卡尔顿死亡时，有20/30%的概率重生。 |
+| ResidualFear | 余悸(Residual Fear) | 能力 | 1 | 本场战斗中陷入过噩梦的敌人受到的伤害增加25/50%。 |
+| FairyDance | 妖精之舞(Fairy Dance) | 能力 | 1 | 回合结束时，你每有1个堆叠的卡尔顿，就生成1只卡尔顿。<br>-/有50%的概率额外生成1只。 |
+| Nymph | 仙女(Nymph) | 能力 | 0 | (-)/(固有)<br>获得3/5点能量。<br>抽5张牌。<br>下回合开始时，获得1层沉睡。 |
+| Starlight | 星光(Starlight) | 能力 | 1 | 回合开始时，给予所有处于噩梦的敌人3/5点警觉。 |
+| EquivalentSubstitution | 等价代换(Equivalent Substitution) | 能力 | 1 | 每当你尝试生成卡尔顿时，将1张灵魂/灵魂+加入一名随机盟友的抽牌堆。 |
 
 ### Token
 

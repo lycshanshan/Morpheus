@@ -5,6 +5,11 @@ namespace Morpheus;
 [RegisterPower]
 public sealed class SoulShaperPower : MorpheusPower
 {
-    public override Task AfterCombatVictory(CombatRoom room) =>
-        Owner.IsAlive ? CreatureCmd.Heal(Owner, Team.Count * Amount) : Task.CompletedTask;
+    // 胜利结算时，原版会在 AfterCombatEnd 和 AfterCombatVictory 之间清空能力和宠物。
+    public override Task AfterCombatEnd(CombatRoom room)
+    {
+        if (Owner.IsDead) return Task.CompletedTask;
+        int heal = Team.Count * Amount;
+        return heal > 0 ? CreatureCmd.Heal(Owner, heal) : Task.CompletedTask;
+    }
 }

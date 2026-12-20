@@ -82,7 +82,12 @@
 
 若需启用[平衡统计](src/Code/Telemetry/)，在 `src/local.props` 的 `MorpheusPostHogToken` 中填写 PostHog US Cloud 的公开项目令牌（`phc_` 开头）。令牌随 DLL 分发。留空时不会注册 Morpheus 遥测。
 
-源码构建需要 Spine 4.2 的 Godot Windows 编辑器扩展。首次构建会从同级工程 `ElfredaSpire/windows/` 复制 `libspine_godot.windows.editor.x86_64.dll`。也可以在 `src/local.props` 中填写 `SpineEditorDll` 的完整文件路径。玩家无需额外安装扩展。
+构建时需要 Spine 4.2 的 Godot 编辑器扩展，玩家无需额外安装。下载 [Spine 4.2 GDExtension](https://spine-godot.s3.eu-central-1.amazonaws.com/4.2/4.5.1-stable/spine-godot-extension-4.2-4.5.1-stable.zip)，解压后在 `bin/windows/` 中找到 `libspine_godot.windows.editor.x86_64.dll`。任选一种方式配置。
+
+- **默认目录**　将该 DLL 放入项目的 `src/SpineEditor/`。此时 `src/local.props` 的 `SpineEditorDll` 可留空。
+- **自定义目录**　在 `src/local.props` 中填写 DLL 所在目录，例如 `<SpineEditorDll>D:/Tools/spine-godot/bin/windows</SpineEditorDll>`。
+
+构建脚本优先使用 `src/SpineEditor/` 中已有的 DLL。缺少时，脚本从配置的路径复制 DLL。找不到文件时，脚本会在编译前报错并停止。
 
 在项目根目录用 PowerShell 运行以下命令。
 
@@ -90,9 +95,13 @@
 .\build.ps1
 ```
 
-构建产物位于 `artifacts/Morpheus/`，同级目录生成可安装的 ZIP 包。构建脚本只写入项目目录，安装时按上面的步骤解压。
+构建产物位于 `artifacts/Morpheus/`，同级目录生成可安装的 ZIP 包。
 
-工程已包含生成好的动画和图像。若要从原始素材重新生成全部模型和基础图像，在项目根目录执行以下命令，然后重新构建。
+工程已包含生成好的动画和图像。
+
+> **警告**：以下重新构建的相关内容已弃用/依赖与原始资源可能不完整/未经测试，不保证可用。
+
+若要从原始素材重新生成全部模型和基础图像，在项目根目录执行以下命令，然后重新构建。
 
 ```powershell
 npm ci --prefix tools/animations
@@ -108,4 +117,23 @@ $godot = ([xml](Get-Content -Raw src/local.props)).Project.PropertyGroup.GodotEx
 & $godot --headless --path src --script ../tools/pack_art.gd
 ```
 
-普通卡图为 1000×760，先古卡图为 606×852。在命令末尾附加 `-- --ancient` 可单独导出恶灵低语和深度沉眠。
+## Steam 创意工坊
+
+可使用 Windows 自带的 Windows PowerShell 5.1。将 [Mega Crit 官方上传工具 v0.4.0](https://github.com/megacrit/sts2-mod-uploader/releases/tag/v0.4.0) 解压到 `artifacts/ModUploader/`，确保该目录直接包含 `ModUploader.exe`、`steam_api64.dll` 和 `steam_appid.txt`。工坊资料集中在 [artifacts/workshop/](artifacts/workshop/)。
+
+| 文件 | 用途 |
+| --- | --- |
+| [workshop.json](artifacts/workshop/workshop.json) | 标题、可见性、标签、前置依赖和更新说明。每次发布前更新 `changeNote` |
+| [description.txt](artifacts/workshop/description.txt) | 中英文介绍，使用 Steam BBCode |
+| [image.png](artifacts/workshop/image.png) | 方形封面 |
+| [previews/](artifacts/workshop/previews/) | 轮播图。上传器按文件名同步，移除文件会删除对应的线上图片。移走整个目录可保留线上轮播图 |
+
+在项目根目录运行 [publish.ps1](publish.ps1)。正式发布和更新前，请登录对应的 Steam 账号。
+
+| 命令 | 操作 |
+| --- | --- |
+| `.\publish.ps1 -Check` | 仅在本地核对构建、工坊配置和图片 |
+| `.\publish.ps1` | 按配置直接发布或更新。缺少构建、版本不一致或源码及资源较新时，输入 `y` 重新构建并继续发布，输入 `n` 退出 |
+| `.\publish.ps1 -Status` | 查询上次上传的审核状态 |
+
+首次发布后保留 `mod_id.txt` 和 `uploaded_content.txt`。

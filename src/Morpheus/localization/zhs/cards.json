@@ -129,7 +129,7 @@
   "MORPHEUS_CARD_REALITY_PARDONED.title": "现实赦免",
   "MORPHEUS_CARD_REALITY_PARDONED.description": "[gold]警觉[/gold]在回合结束时不再移除[gold]沉睡[/gold]。",
   "MORPHEUS_CARD_SWEET_DREAM_NEVER_ENDS.title": "美梦无尽时",
-  "MORPHEUS_CARD_SWEET_DREAM_NEVER_ENDS.description": "立即生成4只[gold]卡尔顿[/gold]。击杀你的所有[gold]卡尔顿[/gold]。每个[gold]卡尔顿[/gold]对随机敌人造成等同于其{IfUpgraded:show:最大|当前}生命值{Multiplier:diff()}倍的伤害。",
+  "MORPHEUS_CARD_SWEET_DREAM_NEVER_ENDS.description": "立即生成4只[gold]卡尔顿[/gold]。\n击杀你的所有[gold]卡尔顿[/gold]。\n每个[gold]卡尔顿[/gold]对随机敌人造成等同于其{IfUpgraded:show:最大|当前}生命值{Multiplier:diff()}倍的伤害。",
   "MORPHEUS_CARD_SPINDLE.title": "纺锤",
   "MORPHEUS_CARD_SPINDLE.description": "对随机敌人造成{Damage:diff()}点伤害。\n如果该敌人处于[gold]沉睡[/gold]，将其[gold]击晕[/gold]。",
   "MORPHEUS_CARD_ILLUSIONIZE.title": "致幻",

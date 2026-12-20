@@ -5,7 +5,14 @@
 **/export_presets.cfg
 !src/export_presets.cfg
 **/local.props
-artifacts/
+/artifacts/*
+!/artifacts/workshop/
+/artifacts/workshop/*
+!/artifacts/workshop/previews/
+!/artifacts/workshop/workshop.json
+!/artifacts/workshop/description.txt
+!/artifacts/workshop/image.png
+!/artifacts/workshop/mod_id.txt
 *.user
 .vs/
 .vscode/
