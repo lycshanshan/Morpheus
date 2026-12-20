@@ -24,6 +24,7 @@ public static class Entry
         patcher.PatchAll();
         RitsuLibFramework.SubscribeLifecycle<CreatureDiedEvent>(Shaking.RememberDeath, replayCurrentState: false);
         RitsuLibFramework.SubscribeLifecycle<CombatVictoryEvent>(KaltonView.ClearBattlefield, replayCurrentState: false);
+        RunTelemetry.Register();
         log.Info("Morpheus initialized.");
     }
 }

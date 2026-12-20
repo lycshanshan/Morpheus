@@ -5,18 +5,20 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <EnableDynamicLoading>true</EnableDynamicLoading>
-    <Version>0.5.4</Version>
+    <Version>0.5.5</Version>
     <Sts2DataDir>$(Sts2Dir)/data_sts2_windows_x86_64</Sts2DataDir>
     <RitsuLibReferenceTarget>0.114.0</RitsuLibReferenceTarget>
     <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
   </PropertyGroup>
   <ItemGroup>
+    <AssemblyMetadata Include="MorpheusPostHogToken" Value="$(MorpheusPostHogToken)" Condition="$(MorpheusPostHogToken.StartsWith('phc_'))" />
     <Reference Include="sts2" HintPath="$(Sts2DataDir)/sts2.dll" Private="false" />
     <Reference Include="0Harmony" HintPath="$(Sts2DataDir)/0Harmony.dll" Private="false" />
     <Reference Include="Steamworks.NET" HintPath="$(Sts2DataDir)/Steamworks.NET.dll" Private="false" />
   </ItemGroup>
   <Import Project="$(RitsuLibDir)/RitsuLib.References.props" Condition="Exists('$(RitsuLibDir)/RitsuLib.References.props')" />
   <Target Name="ValidateGame" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(MorpheusPostHogToken)' != '' and !$(MorpheusPostHogToken.StartsWith('phc_'))" Text="MorpheusPostHogToken 仅接受 phc_ 开头的 PostHog 项目令牌。" />
     <Error Condition="!Exists('$(Sts2DataDir)/sts2.dll')" Text="请在 src/local.props 配置 Sts2Dir。" />
     <Error Condition="!Exists('$(RitsuLibDir)/RitsuLib.References.props')" Text="请在 src/local.props 配置 RitsuLibDir。" />
   </Target>

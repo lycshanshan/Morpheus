@@ -1,13 +1,23 @@
 # Morpheus · 莫菲丝
 
-《杀戮尖塔 2》独立角色模组，支持简体中文和英文。当前版本为 **0.5.4「卡尔顿与梦境」**。
+《杀戮尖塔 2》独立角色模组，支持简体中文和英文。当前版本为 **0.5.5「卡尔顿与梦境」**。
 
 ## 安装试玩版
 
-1. 关闭游戏。使用《杀戮尖塔 2》v0.115.0，安装并启用 [RitsuLib 0.6.23](https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295)。
-2. 将 `Morpheus-0.5.4-sts2-0.115.0.zip` 中的 `Morpheus` 文件夹解压到游戏安装目录的 `mods` 下。更新时覆盖旧版同名文件。
+1. 关闭游戏。使用《杀戮尖塔 2》v0.115.0，安装并启用 [RitsuLib 0.6.24 或更高版本](https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295)。
+2. 将 `Morpheus-0.5.5-sts2-0.115.0.zip` 中的 `Morpheus` 文件夹解压到游戏安装目录的 `mods` 下。更新时覆盖旧版同名文件。
 3. 确认 `mods/Morpheus/` 中直接包含 `Morpheus.json`、`Morpheus.dll` 和 `Morpheus.pck` 三个文件。
 4. 启动游戏，启用 Morpheus，在新游戏的角色选择界面选取莫菲丝。角色直接解锁。
+
+## 自愿参与平衡统计
+
+在 **RitsuLib → 遥测 → Morpheus** 中可以同意、拒绝或随时关闭统计。默认不发送，选择不影响游玩。授权后，仅在本机使用莫菲丝的对局结束时，通过 RitsuLib 向 PostHog 美国区发送一份摘要。联机时只统计本机玩家的选择。
+
+- 记录游戏、框架和模组版本，模式、自定义标记、人数、进阶、章节、层数，以及通关、战败或放弃。
+- 统计莫菲丝专属卡牌在战斗奖励中的出现和抓取次数，以及终局牌组中的数量和升级数量。跳过和重抽前的选项计入出现次数。商店、事件及事件转战斗的混合节点不计入战斗抓率。
+- 统计专属遗物、药水的获得和跳过次数，包含商店记录。
+
+每局使用独立的随机编号，重试时沿用该编号。摘要不含玩家姓名、Steam ID、固定安装标识、种子、完整存档或其他模组列表。发送时关闭 PostHog 的用户档案处理和 IP 地理定位。
 
 ## 试玩内容
 
@@ -69,6 +79,8 @@
 ## 从源码构建
 
 在 Windows 上准备 .NET SDK（支持 `net9.0`）、Godot 4.5.1 .NET、游戏和 RitsuLib。首次配置时，将 [src/local.props.example](src/local.props.example) 复制为 `src/local.props`，分别填写游戏目录 `Sts2Dir`、RitsuLib 目录 `RitsuLibDir` 和 Godot 可执行文件路径 `GodotExe`。
+
+若需启用[平衡统计](src/Code/Telemetry/)，在 `src/local.props` 的 `MorpheusPostHogToken` 中填写 PostHog US Cloud 的公开项目令牌（`phc_` 开头）。令牌随 DLL 分发。留空时不会注册 Morpheus 遥测。
 
 源码构建需要 Spine 4.2 的 Godot Windows 编辑器扩展。首次构建会从同级工程 `ElfredaSpire/windows/` 复制 `libspine_godot.windows.editor.x86_64.dll`。也可以在 `src/local.props` 中填写 `SpineEditorDll` 的完整文件路径。玩家无需额外安装扩展。
 
