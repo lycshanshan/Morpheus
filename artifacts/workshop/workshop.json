@@ -1,7 +1,7 @@
 {
   "title": "【明日方舟】莫菲丝 Morpheus",
   "visibility": "public",
-  "changeNote": "0.6.0\n新增莫菲丝与卡尔顿的战斗音效和莫菲丝的日语短语音，保留原版背景音乐。优化卡图体积，保持原分辨率。\nAdded combat sounds for Morpheus and Kalton and short Japanese voice lines for Morpheus. The original soundtrack is unchanged. Reduced card art file sizes at the original resolution.",
+  "changeNote": "0.6.0\n新增莫菲丝与卡尔顿的战斗音效和莫菲丝的语音。优化卡图体积，保持原分辨率。\nAdded combat sounds for Morpheus and Kalton and short Japanese voice lines for Morpheus. Reduced card art file sizes at the original resolution.",
   "tags": [
     "Characters",
     "Cards",
