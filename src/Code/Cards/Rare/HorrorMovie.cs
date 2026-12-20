@@ -13,8 +13,8 @@ public sealed class HorrorMovie() : DreamCard(1, CardType.Attack, CardRarity.Rar
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
+        await Hit(context, play, DynamicVars.Damage.IntValue);
         foreach (var enemy in CombatState!.HittableEnemies.ToArray())
             await BadDream(context, enemy, DynamicVars["BadDreamPower"].IntValue);
-        await Hit(context, play, DynamicVars.Damage.IntValue);
     }
 }
