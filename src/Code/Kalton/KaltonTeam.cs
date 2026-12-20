@@ -13,6 +13,13 @@ public sealed class KaltonTeam
     // 正在播放死亡动画的卡尔顿保留站位，出牌和伤害结算只使用 Living。
     internal List<Kalton> OnStage { get; } = [];
 
+    internal void EnterStage(Kalton unit)
+    {
+        // 战斗编号按召唤顺序分配，单独重建的单位也能回到原来的位置。
+        int slot = OnStage.FindIndex(other => other.Creature.CombatId > unit.Creature.CombatId);
+        OnStage.Insert(slot < 0 ? OnStage.Count : slot, unit);
+    }
+
     internal void LeaveStage(Kalton unit)
     {
         if (_selected == unit) _selected = null;
@@ -54,13 +61,11 @@ public sealed class KaltonTeam
     public Creature? RandomEnemy() => Pick(_player.Creature.CombatState!.HittableEnemies);
     public bool Roll(int chance) => chance > 0 && _player.RunState.Rng.Niche.NextInt(100) < chance;
 
-    private async Task<Kalton> Add()
+    private async Task Add()
     {
         var pet = await PlayerCmd.AddPet<Kalton>(_player);
         var unit = (Kalton)pet.Monster!;
         unit.Resize(1, ++_sequence, true);
-        KaltonView.Attach(unit);
-        return unit;
     }
 
     private async Task OnAttempt()

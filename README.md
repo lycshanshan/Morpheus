@@ -1,11 +1,11 @@
 # Morpheus · 莫菲丝
 
-《杀戮尖塔 2》独立角色模组，支持简体中文和英文。当前版本为 **0.5.5「卡尔顿与梦境」**。
+《杀戮尖塔 2》独立角色模组，支持简体中文和英文。当前版本为 **0.5.6「卡尔顿与梦境」**。
 
 ## 安装试玩版
 
 1. 关闭游戏。使用《杀戮尖塔 2》v0.115.0，安装并启用 [RitsuLib 0.6.24 或更高版本](https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295)。
-2. 将 `Morpheus-0.5.5-sts2-0.115.0.zip` 中的 `Morpheus` 文件夹解压到游戏安装目录的 `mods` 下。更新时覆盖旧版同名文件。
+2. 将 `Morpheus-0.5.6-sts2-0.115.0.zip` 中的 `Morpheus` 文件夹解压到游戏安装目录的 `mods` 下。更新时覆盖旧版同名文件。
 3. 确认 `mods/Morpheus/` 中直接包含 `Morpheus.json`、`Morpheus.dll` 和 `Morpheus.pck` 三个文件。
 4. 启动游戏，启用 Morpheus，在新游戏的角色选择界面选取莫菲丝。角色直接解锁。
 

@@ -1,3 +1,4 @@
+using Godot;
 using MegaCrit.Sts2.Core.Animation;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Localization;
@@ -69,8 +70,14 @@ public sealed class Kalton : ModMonsterTemplate
         return new MonsterMoveStateMachine([idle], idle);
     }
 
-    protected override NCreatureVisuals? TryCreateCreatureVisuals() =>
-        RitsuGodotNodeFactories.CreateFromScenePath<NCreatureVisuals>(CustomVisualsPath);
+    protected override NCreatureVisuals TryCreateCreatureVisuals()
+    {
+        var visuals = RitsuGodotNodeFactories.CreateFromScenePath<NCreatureVisuals>(CustomVisualsPath);
+        // Spine 主体在形象节点就绪时初始化，重建的形象也要按当前叠数显示。
+        visuals.Connect(Node.SignalName.Ready, Callable.From(() => KaltonView.Attach(this, visuals)),
+            (uint)GodotObject.ConnectFlags.OneShot);
+        return visuals;
+    }
 
     protected override CreatureAnimator SetupCustomCreatureAnimator(MegaSprite controller)
     {
