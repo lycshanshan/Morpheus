@@ -20,6 +20,8 @@
 
 莫菲丝有 72 点初始生命上限，共有 97 种卡牌、9 件专属遗物和 3 瓶专属药水。其中有 5 张卡牌为联机模式专属。
 
+莫菲丝与卡尔顿拥有专属战斗音效。沉睡、惊醒、分摊和重生各有不同的声音提示。日语语音每场最多播放两段，联机时仅播放本机莫菲丝的语音。背景音乐沿用原版。
+
 初始卡组：打击\*3，防御\*3，碰碰撞\*1，分裂灵魂\*1。
 
 ### 核心机制——卡尔顿
@@ -46,7 +48,8 @@
 | [Relics](src/Code/Relics/) 和 [Potions](src/Code/Potions/) | 遗物与药水 |
 | [Powers](src/Code/Powers/) | 能力基类与独立效果。梦境、卡尔顿和分摊分别在 `Dreams`、`Kalton` 和 `Protection` |
 | [Dreams](src/Code/Dreams/) 和 [Kalton](src/Code/Kalton/) | 梦境结算、卡尔顿队伍、战斗表现与联机操作 |
-| [Morpheus/images](src/Morpheus/images/) | 按类名查找卡图、能力、遗物和药水贴图。药水大图沿用游戏的 [模型编号路径](src/images/potions/large/) |
+| [Morpheus/images](src/Morpheus/images/) | 卡图为 JPG，横版 1000×760，先古牌 606×852。能力、遗物和药水图标使用 PNG，药水大图沿用游戏的 [模型编号路径](src/images/potions/large/) |
+| [Morpheus/audio](src/Morpheus/audio/) | 战斗音效和日语语音，播放规则见 [CombatAudio.cs](src/Code/CombatAudio.cs) |
 | [Morpheus/spine](src/Morpheus/spine/) | 莫菲丝战斗模型 `battle`、商店与休息处的基建模型 `base` 和卡尔顿 `kalton`。 |
 | [Morpheus/localization](src/Morpheus/localization/) | 简中和英文本地化 |
 
@@ -88,6 +91,8 @@ npm --prefix tools/animations run bake
 $godot = ([xml](Get-Content -Raw src/local.props)).Project.PropertyGroup.GodotExe
 & $godot --headless --path src --script ../tools/pack_art.gd
 ```
+
+仅导出卡图时，在命令末尾加上 `-- --cards`。构建脚本会为卡图单独配置 Godot 的有损纹理压缩。
 
 ## Steam 创意工坊
 

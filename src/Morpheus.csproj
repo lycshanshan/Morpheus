@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <EnableDynamicLoading>true</EnableDynamicLoading>
-    <Version>0.5.6</Version>
+    <Version>0.6.0</Version>
     <Sts2DataDir>$(Sts2Dir)/data_sts2_windows_x86_64</Sts2DataDir>
     <RitsuLibReferenceTarget>0.114.0</RitsuLibReferenceTarget>
     <PathMap>$(MSBuildProjectDirectory)=.</PathMap>

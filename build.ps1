@@ -41,6 +41,22 @@ function Invoke-MorpheusExport([string]$Options, [string]$Stage) {
 $extension = Join-Path $editor 'spine.gdextension'
 $extensionList = Join-Path $src '.godot/extension_list.cfg'
 $spineEntry = 'res://SpineEditor/spine.gdextension'
+# 卡图单独使用有损纹理压缩。首次导入前写入参数，避免 Godot 将 JPG 解码后再无损打包。
+foreach ($card in Get-ChildItem -LiteralPath "$src/Morpheus/images/cards" -Filter '*.jpg' -File) {
+    $settings = $card.FullName + '.import'
+    if ((Test-Path -LiteralPath $settings) -and
+        (Select-String -LiteralPath $settings -Pattern '^compress/mode=1$' -Quiet)) { continue }
+    Set-Content -LiteralPath $settings -Encoding ascii -Value @'
+[remap]
+importer="texture"
+type="CompressedTexture2D"
+
+[params]
+compress/mode=1
+compress/lossy_quality=0.9
+'@
+}
+
 # 图集依赖已导入的贴图。新增模型时也要暂时停用缓存中的编辑器扩展。
 $actors = 'battle', 'base', 'kalton'
 if ($actors | Where-Object { !(Test-Path -Path "$src/.godot/imported/$_.png-*.ctex") }) {

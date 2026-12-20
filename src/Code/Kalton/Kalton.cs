@@ -26,6 +26,7 @@ public sealed class Kalton : ModMonsterTemplate
     public override int MinInitialHp => BaseHp;
     public override int MaxInitialHp => BaseHp;
     public override bool ShouldFadeAfterDeath => false;
+    public override bool HasDeathSfx => false;
     public override float DeathAnimLengthOverride => 1.6f;
     public override bool ShouldShowInCompendium => false;
     public override string CustomVisualsPath => Entry.Root + "/scenes/kalton.tscn";

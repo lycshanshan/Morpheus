@@ -70,9 +70,12 @@ public abstract class Protection : MorpheusPower
         if (_pending is not { } transfer) return;
         _pending = null;
         var context = new BlockingPlayerChoiceContext();
+        bool first = true;
         foreach (var group in transfer.Shares.GroupBy(s => s.Unit))
         {
             if (group.Key.IsDead) continue;
+            if (first) CombatAudio.Current?.Share(group.Key.PetOwner);
+            first = false;
             await CreatureCmd.Damage(context, new[] { group.Key }, group.Sum(s => s.Damage),
                 transfer.Props, transfer.Dealer is { IsAlive: true } ? transfer.Dealer : null,
                 transfer.Source, null, ModifyDamageHookType.None);

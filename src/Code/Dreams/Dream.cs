@@ -27,12 +27,15 @@ internal static class Dream
     internal static int Total<T>(Creature target) where T : PowerModel =>
         target.CombatState!.PlayerCreatures.Where(c => c.IsAlive).Sum(c => c.GetPowerAmount<T>());
 
-    internal static async Task Sleep(PlayerChoiceContext context, Creature target, int count, Creature source, CardModel? card)
+    internal static async Task Sleep(PlayerChoiceContext context, Creature target, int count, Creature source,
+        CardModel? card, bool fromStartle = false)
     {
         if (!target.IsAlive || count <= 0) return;
         int before = target.GetPowerAmount<SleepPower>();
         await PowerCmd.Apply<SleepPower>(context, target, count, source, card);
-        if (!target.IsEnemy || before != 0 || !target.HasPower<SleepPower>() || source.Player is not { } player) return;
+        if (before != 0 || !target.HasPower<SleepPower>()) return;
+        if (!fromStartle) CombatAudio.Current?.Sleep(target, source, card);
+        if (!target.IsEnemy || source.Player is not { } player) return;
         var state = player.PlayerCombatState!;
         LastSleep.AddOrUpdate(state, new SleepTurn(state.TurnNumber));
         await ReturnSheep(player);
@@ -41,8 +44,10 @@ internal static class Dream
     internal static async Task Nightmare(PlayerChoiceContext context, Creature target, int count, Creature source, CardModel? card)
     {
         if (target.IsDead || !target.HasPower<SleepPower>() || count <= 0) return;
+        bool hadNightmare = target.HasPower<BadDreamPower>();
         await PowerCmd.Apply<BadDreamPower>(context, target, count, source, card);
         if (!target.HasPower<BadDreamPower>()) return;
+        if (!hadNightmare) CombatAudio.Current?.Nightmare(card);
         Memories.GetOrCreateValue(target).HadBadDream = true;
         if (!target.HasPower<AwarenessPower>())
             await PowerCmd.Apply<AwarenessPower>(context, target, 1, source, null, silent: true);
@@ -72,6 +77,7 @@ internal static class Dream
 
         // 先移除旧梦，防止惊醒伤害再次累积警觉。
         Memories.GetOrCreateValue(target).Startles++;
+        CombatAudio.Current?.Startle(nightmare.Applier?.Player);
         decimal damage = nightmare.StartleDamage;
         var party = target.CombatState!.Players.Where(p => p.Creature.IsAlive).ToArray();
         await PowerCmd.Remove<SleepPower>(target);
@@ -85,7 +91,7 @@ internal static class Dream
             if (!target.IsAlive) continue;
             foreach (var power in hero.GetPowerInstances<AnotherNapPower>().ToArray())
                 if (KaltonTeam.For(player).Roll(power.Amount))
-                    await Sleep(context, target, AnotherNapPower.SleepAmount, hero, null);
+                    await Sleep(context, target, AnotherNapPower.SleepAmount, hero, null, fromStartle: true);
         }
     }
 

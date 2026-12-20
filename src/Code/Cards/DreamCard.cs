@@ -4,7 +4,7 @@ public abstract class DreamCard(int cost, CardType type, CardRarity rarity, Targ
     : ModCardTemplate(cost, type, rarity, target)
 {
     public override CardAssetProfile AssetProfile => new(
-        PortraitPath: $"{Entry.Root}/images/cards/{GetType().Name}.png",
+        PortraitPath: $"{Entry.Root}/images/cards/{GetType().Name}.jpg",
         PortraitMaterialPath: Entry.Root + "/materials/portrait.tres");
 
     protected KaltonTeam Team => KaltonTeam.For(Owner);

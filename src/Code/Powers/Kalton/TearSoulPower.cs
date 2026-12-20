@@ -15,7 +15,10 @@ public sealed class TearSoulPower : MorpheusPower
         decimal amount, Creature? applier, CardModel? cardSource)
     {
         if (power == this)
+        {
             DynamicVars["OnDeath"].BaseValue = 2 * Amount;
+            if (amount > 0 && cardSource != null) CombatAudio.Current?.TearSoul(cardSource);
+        }
         return Task.CompletedTask;
     }
 

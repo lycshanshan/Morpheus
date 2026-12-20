@@ -27,6 +27,7 @@ public sealed class MorpheusCharacter : ModCharacterTemplate<MorpheusCardPool, M
     public override string PlaceholderCharacterId => "ironclad";
 
     public override CharacterAssetProfile AssetProfile => new(
+        Audio: CombatAudio.CharacterSounds,
         Scenes: new CharacterSceneAssetSet(
             VisualsPath: $"{Scenes}/battle.tscn",
             EnergyCounterPath: $"{Scenes}/energy.tscn",

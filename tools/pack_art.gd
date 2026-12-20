@@ -19,6 +19,8 @@ func _initialize():
 		quit(1 if failures else 0)
 		return
 	for category in APPROVED:
+		if "--cards" in OS.get_cmdline_user_args() and category != "Cards":
+			continue
 		var input := ProjectSettings.globalize_path(SOURCE + category)
 		var count := 0
 		for item in APPROVED[category]:
@@ -40,7 +42,7 @@ func pack(category: String, item: String, source: String):
 	var folder := ROOT + category.to_lower() + "/"
 	if category == "Cards":
 		var size := Vector2i(606, 852) if item in ANCIENT_CARDS else Vector2i(1000, 760)
-		save_texture(art, folder + item + ".png", size.x, size.y)
+		save_texture(art, folder + item + ".jpg", size.x, size.y)
 		return
 
 	if art.detect_alpha() == Image.ALPHA_NONE:
@@ -60,7 +62,8 @@ func save_texture(source: Image, path: String, width: int, height: int) -> Image
 	var result := source.duplicate() as Image
 	result.resize(width, height, Image.INTERPOLATE_LANCZOS)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path.get_base_dir()))
-	if result.save_png(path) != OK:
+	var error := result.save_jpg(path, 0.96) if path.ends_with(".jpg") else result.save_png(path)
+	if error != OK:
 		push_error(path)
 		failures += 1
 	return result

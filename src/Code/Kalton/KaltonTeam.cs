@@ -89,9 +89,13 @@ public sealed class KaltonTeam
             await CreatureCmd.GainBlock(_player.Creature, block, ValueProp.Unpowered, null, fast: true);
     }
 
-    public async Task<int> Summon(PlayerChoiceContext context, int amount)
+    public async Task<int> Summon(PlayerChoiceContext context, int amount) =>
+        (await SummonBatch(context, amount, false)).Overflow;
+
+    private async Task<(int Overflow, bool Added)> SummonBatch(PlayerChoiceContext context, int amount, bool rebirth)
     {
         int overflow = 0;
+        bool added = false;
         for (int i = 0; i < amount; i++)
         {
             if (_player.Creature.IsDead || _player.Creature.CombatState == null) break;
@@ -116,14 +120,17 @@ public sealed class KaltonTeam
                 }
                 continue;
             }
+            if (!added && !rebirth) CombatAudio.Current?.Summon(_player);
+            added = true;
             await OnNewborn();
         }
-        return overflow;
+        return (overflow, added);
     }
 
     public async Task Strike(PlayerChoiceContext context, Kalton? unit, Creature? target, int damage, CardPlay? play)
     {
         if (unit == null || unit.Creature.IsDead || target is not { IsAlive: true }) return;
+        CombatAudio.Current?.Strike(_player, play);
         await CreatureCmd.TriggerAnim(unit.Creature, "Attack", .16f);
         await CreatureCmd.Damage(context, new[] { target }, damage, ValueProp.Move, unit.Creature, play?.Card, play);
     }
@@ -136,23 +143,30 @@ public sealed class KaltonTeam
         if (target is { IsAlive: true } && damage > 0)
         {
             await CreatureCmd.TriggerAnim(unit.Creature, "Attack", .16f);
+            if (target.IsAlive) CombatAudio.Current?.Sacrifice(_player, unit, play);
             await CreatureCmd.Damage(context, new[] { target }, damage, ValueProp.Unpowered, unit.Creature, play.Card, play);
         }
         if (unit.Creature.IsDead) return;
         if (oneOnly && unit.Count > 1)
         {
             unit.Resize(unit.Count - 1, unit.LastAdded, false);
-            await Rebirth(context, 1);
+            await Rebirth(context, unit, 1);
         }
         else
             await CreatureCmd.Kill(unit.Creature, play.Card, force: true);
     }
 
-    public async Task Rebirth(PlayerChoiceContext context, int count)
+    public async Task Rebirth(PlayerChoiceContext context, Kalton unit, int count)
     {
         int chance = _player.Creature.GetPowerAmount<LingeringPower>();
+        bool reborn = false;
         for (int i = 0; i < count; i++)
-            if (Roll(chance)) await Summon(context, 1);
+        {
+            if (!Roll(chance)) continue;
+            var result = await SummonBatch(context, 1, true);
+            if (result.Added) reborn = true;
+        }
+        if (reborn) CombatAudio.Current?.Rebirth(_player, unit);
     }
 
     public async Task Split(Kalton unit, bool overCapacity)
@@ -191,6 +205,7 @@ public sealed class KaltonTeam
             pet.CombatState!.RemoveCreature(pet);
         }
         if (block > 0) members[0].Creature.GainBlockInternal(block);
+        if (stacks > 0) CombatAudio.Current?.Summon(_player);
         for (int i = 0; i < stacks; i++) await OnNewborn();
     }
 }
