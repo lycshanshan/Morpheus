@@ -3,9 +3,9 @@ namespace Morpheus;
 [RegisterCard(typeof(MorpheusCardPool))]
 [RegisterCharacterStarterCard(typeof(MorpheusCharacter), 1, Order = 40)]
 [RegisterArchaicToothTranscendence(typeof(SpectralWhispers))]
-public sealed class Craaash() : BasicCard(CardType.Attack, TargetType.AnyEnemy)
+public sealed class Craaash() : BasicCard(0, CardType.Attack, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("KaltonDamage", 5)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("KaltonDamage", 6)];
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => [Kalton.UnitTip];
 
@@ -17,5 +17,5 @@ public sealed class Craaash() : BasicCard(CardType.Attack, TargetType.AnyEnemy)
         return team.Strike(context, team.RandomMember(), play.Target, DynamicVars["KaltonDamage"].IntValue, play);
     }
 
-    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+    protected override void OnUpgrade() => DynamicVars["KaltonDamage"].UpgradeValueBy(3);
 }

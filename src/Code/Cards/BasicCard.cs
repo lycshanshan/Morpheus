@@ -1,4 +1,4 @@
 namespace Morpheus;
 
-public abstract class BasicCard(CardType type, TargetType target)
-    : DreamCard(1, type, CardRarity.Basic, target);
+public abstract class BasicCard(int cost, CardType type, TargetType target)
+    : DreamCard(cost, type, CardRarity.Basic, target);

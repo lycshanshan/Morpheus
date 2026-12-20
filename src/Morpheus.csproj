@@ -22,4 +22,9 @@
     <Error Condition="!Exists('$(Sts2DataDir)/sts2.dll')" Text="请在 src/local.props 配置 Sts2Dir。" />
     <Error Condition="!Exists('$(RitsuLibDir)/RitsuLib.References.props')" Text="请在 src/local.props 配置 RitsuLibDir。" />
   </Target>
+  <Target Name="ExportPck" AfterTargets="Publish">
+    <Message Text="Copying PCK to Slay the Spire 2 mods folder..." Importance="high" />
+    <Exec Command="powershell ..\build.ps1"
+          ContinueOnError="WarnAndContinue" />
+  </Target>
 </Project>

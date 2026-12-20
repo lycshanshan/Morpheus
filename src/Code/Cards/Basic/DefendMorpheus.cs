@@ -2,7 +2,7 @@ namespace Morpheus;
 
 [RegisterCard(typeof(MorpheusCardPool))]
 [RegisterCharacterStarterCard(typeof(MorpheusCharacter), 3, Order = 20)]
-public sealed class DefendMorpheus() : BasicCard(CardType.Skill, TargetType.Self)
+public sealed class DefendMorpheus() : BasicCard(1, CardType.Skill, TargetType.Self)
 {
     public override bool GainsBlock => true;
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];

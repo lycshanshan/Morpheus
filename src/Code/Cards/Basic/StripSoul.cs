@@ -2,7 +2,7 @@ namespace Morpheus;
 
 [RegisterCard(typeof(MorpheusCardPool))]
 [RegisterCharacterStarterCard(typeof(MorpheusCharacter), 1, Order = 30)]
-public sealed class StripSoul() : BasicCard(CardType.Skill, TargetType.AnyEnemy)
+public sealed class StripSoul() : BasicCard(1, CardType.Skill, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<TearSoulPower>(1)];
 

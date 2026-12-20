@@ -13,5 +13,6 @@ public sealed class RestfulNook() : DreamCard(1, CardType.Power, CardRarity.Unco
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         await Gain<RestfulNookPower>(context, 1);
+        await Gain<SoulShaperPower>(context, 1);
     }
 }
