@@ -56,31 +56,30 @@ public partial class KaltonView : Node2D
             Callable.From(() => body.QueueFreeSafely()), (uint)GodotObject.ConnectFlags.OneShot);
     }
 
-    public static void Attach(Kalton unit)
+    internal static void Attach(Kalton unit, NCreatureVisuals visuals)
     {
-        var player = unit.Creature.PetOwner!;
-        var room = NCombatRoom.Instance;
-        if (room?.GetCreatureNode(unit.Creature) is not { } body) return;
+        if (visuals.GetParent() is not NCreature body || body.Entity.PetOwner is not { } player ||
+            NCombatRoom.Instance is not { } room || room.GetCreatureNode(body.Entity) != body) return;
         var view = new KaltonView
         {
             Name = "KaltonStatus",
             _unit = unit,
             _body = body,
-            _stack = body.Visuals.GetNode<Node2D>("Stack"),
-            _shadow = body.Visuals.GetNode<Sprite2D>("Shadow"),
+            _stack = visuals.GetNode<Node2D>("Stack"),
+            _shadow = visuals.GetNode<Sprite2D>("Shadow"),
             _owner = room.GetCreatureNode(player.Creature)!,
             _team = KaltonTeam.For(player),
             _local = LocalContext.IsMe(player),
             _multiplayer = player.RunState.Players.Count > 1
         };
-        view._members.Add(body.Visuals.SpineBody!);
+        view._members.Add(visuals.SpineBody!);
         body.AddChild(view);
         view.SetProcessInput(view._local);
     }
 
     public override void _EnterTree()
     {
-        _team.OnStage.Add(_unit);
+        _team.EnterStage(_unit);
         _members[0].ConnectAnimationStarted(Callable.From<GodotObject, GodotObject, GodotObject>(OnMotionStarted));
     }
 
