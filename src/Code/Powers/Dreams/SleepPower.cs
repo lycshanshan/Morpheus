@@ -3,7 +3,7 @@ namespace Morpheus;
 [RegisterPower]
 public sealed class SleepPower : DreamDebuff
 {
-    private const int NormalRate = 12;
+    private const int NormalRate = 34;
     private int Rate => Dream.Total<RestfulNookPower>(Owner) > 0 ? RestfulNookPower.Rate : NormalRate;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Rate", NormalRate)];
 
@@ -42,7 +42,7 @@ public sealed class SleepPower : DreamDebuff
         {
             if (Dream.Total<RealityPardonedPower>(Owner) == 0)
             {
-                await PowerCmd.Remove(this);
+                await PowerCmd.ModifyAmount(context, this, -Math.Max(Amount / 2, 1), null, null);
                 return;
             }
             await PowerCmd.Remove<BadDreamPower>(Owner);

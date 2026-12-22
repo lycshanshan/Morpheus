@@ -5,7 +5,7 @@ namespace Morpheus;
 [RegisterPower]
 public sealed class BadDreamPower : DreamDebuff
 {
-    private const decimal Factor = 1.5m;
+    private const decimal Factor = 2m;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("StartleDamage", 0)];
 
     public override MegaCrit.Sts2.Core.Localization.LocString Description
