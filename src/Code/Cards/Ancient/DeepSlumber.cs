@@ -5,7 +5,7 @@ namespace Morpheus;
 public sealed class DeepSlumber() : DreamCard(3, CardType.Power, CardRarity.Ancient, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new IntVar("Chance", 40), new IntVar("Sleep", DeepSlumberPower.SleepAmount)];
+        [new IntVar("Chance", 50), new IntVar("Sleep", DeepSlumberPower.SleepAmount)];
 
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 

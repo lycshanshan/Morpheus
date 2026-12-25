@@ -4,7 +4,7 @@ namespace Morpheus;
 public sealed class Suffocate() : DreamCard(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(13, ValueProp.Move), new PowerVar<WeakPower>(3)];
+        [new DamageVar(13, ValueProp.Move), new PowerVar<WeakPower>(2), new PowerVar<SleepPower>(2)];
 
     protected override void OnUpgrade()
     {
@@ -13,12 +13,13 @@ public sealed class Suffocate() : DreamCard(2, CardType.Attack, CardRarity.Commo
     }
 
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-        [HoverTipFactory.FromPower<WeakPower>()];
+        [HoverTipFactory.FromPower<WeakPower>(), HoverTipFactory.FromPower<SleepPower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         await Hit(context, play, DynamicVars.Damage.IntValue);
-        if (play.Target!.IsAlive)
-            await PowerCmd.Apply<WeakPower>(context, play.Target, DynamicVars.Weak.IntValue, Owner.Creature, this);
+        if (play.Target!.IsDead) return;
+        await PowerCmd.Apply<WeakPower>(context, play.Target, DynamicVars.Weak.IntValue, Owner.Creature, this);
+        await Sleep(context, play.Target, DynamicVars["SleepPower"].IntValue);
     }
 }

@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://Morpheus/images/transition.png" id="1_mask"]
+
+[sub_resource type="Shader" id="Shader_dream"]
+code = "shader_type canvas_item;
+
+uniform sampler2D mask;
+uniform float threshold : hint_range(0.0, 1.0);
+
+void fragment() {
+    float cutoff = mix(1.1, -0.1, threshold);
+    COLOR.a *= smoothstep(cutoff - 0.03, cutoff + 0.03, texture(mask, UV).r);
+}
+"
+
+[resource]
+resource_local_to_scene = true
+shader = SubResource("Shader_dream")
+shader_parameter/mask = ExtResource("1_mask")
+shader_parameter/threshold = 0.0

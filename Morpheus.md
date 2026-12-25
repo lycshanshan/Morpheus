@@ -14,6 +14,14 @@
 
 数值按普通/升级排列。描述不同的版本用“/”分隔。
 
+## Powers
+- 沉睡(Sleep): \[层数\] 回合内，造成与受到的伤害都降低为34%。
+- 噩梦(Bad Dream): 仅能对处于沉睡的目标施加。沉睡不再使受到的伤害降低。惊醒时，受到 \[层数\] * 2 点伤害，并清除沉睡与噩梦。
+- 警觉(Awareness): 伤害计数器。仅能对处于噩梦的目标施加。累积受到的伤害，达到 \[噩梦层数\] 点时，惊醒。回合结束时，使沉睡层数减半，并清除噩梦与警觉。
+- 卡尔顿！(Kalton!): 一只卡尔顿！自豪地拥有10点最大生命值。 
+- 堆叠！(Stacked!): 本应是两只卡尔顿，但是堆叠成一个共同协作！拥有 2 倍最大生命值，攻击时造成 2 倍伤害。
+- 过堆叠！(Overstacked!): 本应是三只卡尔顿，挤得令人生气！拥有 2 倍最大生命值，攻击时造成 4 倍伤害。
+
 ## Cards
 
 **先古牌（Ancient）**
@@ -67,7 +75,7 @@
 | Scream | 幽鸣(Scream) | 攻击 | X | 造成5/7点伤害X次。<br>所有敌人在本回合失去X点力量。 |
 | Frolic | 嬉闹(Frolic) | 攻击 | 2 | 每个卡尔顿对随机敌人造成6/9点伤害。 |
 | BlessedNewLife | 赐福新生(Blessed New Life) | 攻击 | 3 | 造成30/40点伤害。<br>斩杀时，生成2只卡尔顿。 |
-| Possession | 附身(Possession) | 攻击 | 1 | 使1个卡尔顿死亡。<br>造成18点伤害。<br>给予1层滑溜。|
+| Possession | 附身(Possession) | 攻击 | 1 | 使1个/只卡尔顿死亡。<br>造成18点伤害。<br>给予1层滑溜。 |
 | Sorrow | 悲恸(Sorrow) | 攻击 | 1 | 造成6/8点伤害2次。<br>获得2/3点力量。<br>消耗。 |
 | HeartStealer | 偷心(Heart Stealer) | 攻击 | 1 | 造成8/11点无视格挡的伤害。<br>如果目标处于噩梦，给予8点警觉。 |
 | HugeHammer | 大锤(Huge Hammer) | 攻击 | 2 | 造成12/16点伤害。<br>给予4层沉睡，给予7层噩梦。 |
@@ -96,7 +104,7 @@
 | TemporaryLaborer | 临时工(Temporary Laborer) | 能力 | 1 | 因上限而生成失败的卡尔顿会对随机敌人造成5/8点伤害。 |
 | Fun | 乐趣(Fun) | 能力 | 1 | 每当一名敌人惊醒时，抽1/2张牌。 |
 | AnotherNap | 回笼觉(Another Nap) | 能力 | 2 | 每当一名敌人惊醒时，有50/80%的概率给予其1层沉睡。 |
-| RestfulNook | 安眠一隅(Restful Nook) | 能力 | 1 | (-)/(固有)<br>沉睡使造成和受到的伤害降至5%。<br>战斗胜利时，你每有1只卡尔顿，回复1点生命值。 |
+| RestfulNook | 安眠一隅(Restful Nook) | 能力 | 1 | (-)/(固有)<br>沉睡使造成和受到的伤害降至10%。<br>战斗胜利时，你每有1只卡尔顿，回复1点生命值。 |
 | TheBfg | 好心眼巨人(The BFG) | 能力 | 1 | (-)/(固有)<br>每回合首次给予敌人沉睡时，抽1张牌。<br>每回合首次给予敌人噩梦时，获得1点能量。 |
 | RealityPardoned | 现实赦免(Reality Pardoned) | 能力 | 1/0 | 警觉在回合结束时不再减少沉睡。 |
 
@@ -176,16 +184,16 @@
 | ExpectoPatronumPower | 呼灵护卫(Expecto Patronum) | 本回合你受到的伤害的50%由卡尔顿分摊。 |
 | HauntedHousePower | 鬼屋(Haunted House) | 你可以额外拥有1个卡尔顿。 |
 | BreathOfNewbornPower | 新生之息(Breath Of Newborn) | 每当你生成或堆叠卡尔顿时，获得4/6点格挡。 |
-| ConductorPower | 指挥家(Conductor) | 回合结束时，每个卡尔顿对随机敌人造成3/4点伤害。 |
+| ConductorPower | 指挥家(Conductor) | 回合结束时，每个卡尔顿对随机敌人造成4/5点伤害。 |
 | TemporaryLaborerPower | 临时工(Temporary Laborer) | 因上限而生成失败的卡尔顿会对随机敌人造成5/8点伤害。 |
 | SustenancePower | 寄托(Sustenance) | 你受到的伤害(-)/(按75%计算后)由所有卡尔顿分摊。 |
 | BirthCeremonyPower | 诞生礼(Birth Ceremony) | 每当你尝试生成卡尔顿时，获得1点能量。 |
 | LingeringPower | 依依不舍(Lingering) | 每只卡尔顿死亡时，有20/30%的概率重生。 |
 | FairyDancePower | 妖精之舞(Fairy Dance) | 回合结束时，你每有1个堆叠的卡尔顿，就生成1只卡尔顿。<br>-/有50%的概率额外生成1只。 |
 | EquivalentSubstitutionPower | 等价代换(Equivalent Substitution) | 每当你尝试生成卡尔顿时，将1张灵魂/灵魂+加入一名随机盟友的抽牌堆。 |
-| SleepPower | 沉睡(Sleep) | 1回合内，造成和受到的伤害降低至12%。 |
-| BadDreamPower | 噩梦(Bad Dream) | 受到的伤害不再因沉睡而减少。惊醒时，受到7点伤害。 |
-| AwarenessPower | 警觉(Awareness) | 已累积0点，达到5点时惊醒。<br>回合结束时移除沉睡和噩梦。 |
+| SleepPower | 沉睡(Sleep) | 1回合内，造成和受到的伤害降低至34%。 |
+| BadDreamPower | 噩梦(Bad Dream) | 受到的伤害不再因沉睡而减少。惊醒时，受到10点伤害。 |
+| AwarenessPower | 警觉(Awareness) | 已累积0点，达到5点时惊醒。<br>回合结束时，沉睡额外减半，移除噩梦。 |
 | WaltzPower | 圆舞曲(Waltz) | 受到来自莫菲丝和卡尔顿的伤害增加5%。 |
 | IllusionPower | 幻觉(Illusion) | 每次受到伤害时，获得3/4层圆舞曲。 |
 | InLucidDreamPower | 清醒梦中(In Lucid Dream) | 回合结束时，如果处于沉睡，回复3/4点生命值。 |
@@ -193,17 +201,17 @@
 | NightmarePower | 梦魇(Nightmare) | 敌人惊醒时受到的噩梦伤害增加50/75%。 |
 | FunPower | 乐趣(Fun) | 每当一名敌人惊醒时，抽1/2张牌。 |
 | SomniomancerPower | 梦术士(Somniomancer) | 你造成的伤害无视沉睡的减伤效果。 |
-| RealityPardonedPower | 现实赦免(Reality Pardoned) | 警觉在回合结束时不再移除沉睡。 |
-| RestfulNookPower | 安眠一隅(Restful Nook) | 沉睡使造成和受到的伤害降至5%。 |
+| RealityPardonedPower | 现实赦免(Reality Pardoned) | 警觉在回合结束时不再减少沉睡。 |
+| RestfulNookPower | 安眠一隅(Restful Nook) | 沉睡使造成和受到的伤害降至10%。 |
 | AnotherNapPower | 回笼觉(Another Nap) | 每当一名敌人惊醒时，有50/80%的概率给予其1层沉睡。 |
 | ResidualFearPower | 余悸(Residual Fear) | 本场战斗中陷入过噩梦的敌人受到的伤害增加25/50%。 |
 | ShareDancePower | 共舞(Share Dance) | 下一次攻击给予目标5/8层圆舞曲。 |
-| DeepSlumberPower | 深度沉眠(Deep Slumber) | 造成伤害时，有40%的概率给予目标1层沉睡。 |
+| DeepSlumberPower | 深度沉眠(Deep Slumber) | 造成伤害时，有50%的概率给予目标1层沉睡。 |
 | DreamyEssencePower | 迷梦香精(Dreamy Essence) | 回合结束时，沉睡中的敌人有25/35%的概率被击晕。 |
 | TheBfgPower | 好心眼巨人(The BFG) | 每回合首次给予敌人沉睡时抽1张牌，首次给予敌人噩梦时获得1点能量。 |
 | StarlightPower | 星光(Starlight) | 回合开始时，给予所有处于噩梦的敌人3/5点警觉。 |
 | NymphPower | 仙女(Nymph) | 下回合开始时，获得1层沉睡。 |
-| CocoonPower | 茧(Cocoon) | 下回合开始时，回复1/2点生命值。 |
+| CocoonPower | 茧(Cocoon) | 下回合开始时，回复2/3点生命值。 |
 | ChimeraPower | 奇美拉(Chimera) | 接下来5个回合开始时，将1张随机(-)/(升级过的)象征牌加入你的手牌。不会重复。 |
 | SoulShaperPower | 塑灵(Soul Shaper) | 战斗胜利时，你每有1只卡尔顿，回复1点生命值。 |
 | DollRentalPower | 玩偶租赁(Doll Rental) | 本回合你受到的伤害的50/70%由施加者的卡尔顿分摊。 |

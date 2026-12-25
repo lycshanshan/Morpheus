@@ -4,7 +4,7 @@ namespace Morpheus;
 public sealed class Knock() : DreamCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(6, ValueProp.Move), new PowerVar<SleepPower>(2)];
+        [new DamageVar(7, ValueProp.Move), new PowerVar<SleepPower>(2)];
 
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
 

@@ -4,7 +4,7 @@ namespace Morpheus;
 public sealed class MintSting() : DreamCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(6, ValueProp.Move), new EnergyVar(2), new IntVar("RemoveSleep", 1)];
+        [new DamageVar(7, ValueProp.Move), new EnergyVar(2), new IntVar("RemoveSleep", 1)];
 
     protected override void OnUpgrade() => DynamicVars.Energy.UpgradeValueBy(1);
 

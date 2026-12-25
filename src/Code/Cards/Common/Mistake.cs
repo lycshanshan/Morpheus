@@ -5,9 +5,9 @@ public sealed class Mistake() : ChosenCard(0, CardType.Attack, CardRarity.Common
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [
-            new DamageVar(5, ValueProp.Move),
+            new DamageVar(7, ValueProp.Move),
             new IntVar("Kaltons", 1),
-            new IntVar("Chance", 25),
+            new IntVar("Chance", 50),
             new IntVar("Bonus", 1)
         ];
 

@@ -3,7 +3,7 @@ namespace Morpheus;
 [RegisterCard(typeof(MorpheusCardPool))]
 public sealed class Cocoon() : DreamCard(2, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(10, ValueProp.Move), new HealVar(1)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(11, ValueProp.Move), new HealVar(2)];
 
     protected override void OnUpgrade()
     {

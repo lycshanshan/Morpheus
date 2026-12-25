@@ -40,6 +40,7 @@ public sealed class MorpheusCharacter : ModCharacterTemplate<MorpheusCardPool, M
             CharacterSelectBgPath: $"{Scenes}/select.tscn",
             CharacterSelectIconPath: $"{Images}/select.png",
             CharacterSelectLockedIconPath: $"{Images}/select.png",
+            CharacterSelectTransitionPath: $"{Entry.Root}/materials/transition.tres",
             MapMarkerPath: $"{Images}/map.png"));
 
     // 普攻和技能的原始命中事件都在第 16 帧（30 帧每秒）。

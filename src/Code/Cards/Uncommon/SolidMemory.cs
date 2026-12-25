@@ -16,7 +16,7 @@ public sealed class SolidMemory() : DreamCard(2, CardType.Attack, CardRarity.Unc
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(2);
-        DynamicVars["BonusDamage"].UpgradeValueBy(1);
+        DynamicVars["BonusDamage"].UpgradeValueBy(2);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)

@@ -8,6 +8,9 @@ public sealed class SpectralWhispers() : DreamCard(1, CardType.Attack, CardRarit
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
     protected override bool IsPlayable => Team.Living.Length > 0;
 
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+        [HoverTipFactory.FromPower<SleepPower>()];
+
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         if (Team.Living.Length == 0) return;

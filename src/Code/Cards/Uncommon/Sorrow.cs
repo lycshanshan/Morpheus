@@ -4,7 +4,7 @@ namespace Morpheus;
 public sealed class Sorrow() : DreamCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(6, ValueProp.Move), new HitCountVar(2), new PowerVar<StrengthPower>(1)];
+        [new DamageVar(6, ValueProp.Move), new HitCountVar(2), new PowerVar<StrengthPower>(2)];
 
     protected override void OnUpgrade()
     {

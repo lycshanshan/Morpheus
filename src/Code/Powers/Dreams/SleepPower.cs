@@ -18,7 +18,8 @@ public sealed class SleepPower : DreamDebuff
     public override decimal ModifyDamageMultiplicativeLate(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
-        if (amount <= 0 || cardSource is Prank { IgnoreSleep: true } || dealer?.HasPower<SomniomancerPower>() == true)
+        if (amount <= 0 || cardSource is SpectralWhispers or Prank { IgnoreSleep: true } ||
+            dealer?.HasPower<SomniomancerPower>() == true)
             return 1;
         // 双端同睡时只由攻击方结算一次，正伤害下限在两个倍率相乘后应用。
         bool outgoing = dealer == Owner;
@@ -38,16 +39,14 @@ public sealed class SleepPower : DreamDebuff
         int heal = Owner.GetPowerAmount<InLucidDreamPower>();
         if (heal > 0) await CreatureCmd.Heal(Owner, heal);
 
-        if (Owner.HasPower<BadDreamPower>())
-        {
-            if (Dream.Total<RealityPardonedPower>(Owner) == 0)
-            {
-                await PowerCmd.ModifyAmount(context, this, -Math.Max(Amount / 2, 1), null, null);
-                return;
-            }
-            await PowerCmd.Remove<BadDreamPower>(Owner);
-        }
         await PowerCmd.Decrement(this);
+        if (Owner.GetPower<BadDreamPower>() is { } nightmare)
+        {
+            int loss = Amount / 2;
+            if (loss > 0 && Dream.Total<RealityPardonedPower>(Owner) == 0)
+                await PowerCmd.ModifyAmount(context, this, -loss, null, null);
+            await PowerCmd.Remove(nightmare);
+        }
         if (Owner.HasPower<SleepPower>() && Owner.GetPower<LucidAnguishPower>() is { } pain)
             await Dream.Nightmare(context, Owner, Owner.MaxHp * pain.Amount / 100, pain.Applier!, null);
     }
